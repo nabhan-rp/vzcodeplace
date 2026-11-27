@@ -28,8 +28,8 @@ export const onRequestGet: PagesFunction = async (context) => {
         },
         {
           id: 'redir-code-lensastudio',
-          source_host: 'lensastudio.vz.gay',
-          target_url: 'https://lensastudio.vz.gay/',
+          source_host: 'lensastudio.code.vz.gay',
+          target_url: 'https://lensastudio.code.vz.gay/',
           service_id: 'lensastudio',
         },
         {

@@ -1,4 +1,11 @@
 import { handleSubmissionsGet, handleSubmissionsPost } from '../functions/lib/submissions';
+import {
+  SEO_CATALOG_ITEMS,
+  buildItemJsonLd,
+  escapeJsonLdForHtml,
+  findSeoCatalogItem,
+  type SeoCatalogItemMeta,
+} from './data/seoCatalog';
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -29,6 +36,23 @@ export interface R2Bucket {
 export interface AssetsFetcher {
   fetch(input: Request | string, init?: RequestInit): Promise<Response>;
 }
+
+interface WorkerHTMLRewriterElement {
+  setInnerContent(content: string, options?: { html?: boolean }): WorkerHTMLRewriterElement;
+  setAttribute(name: string, value: string): WorkerHTMLRewriterElement;
+}
+
+interface WorkerHTMLRewriter {
+  on(
+    selector: string,
+    handlers: {
+      element?(element: WorkerHTMLRewriterElement): void;
+    }
+  ): WorkerHTMLRewriter;
+  transform(response: Response): Response;
+}
+
+declare const HTMLRewriter: { new (): WorkerHTMLRewriter } | undefined;
 
 export interface WorkerEnv {
   ASSETS: AssetsFetcher;
@@ -157,8 +181,8 @@ async function handleApiRedirects(env: WorkerEnv): Promise<Response> {
         },
         {
           id: 'redir-code-lensastudio',
-          source_host: 'lensastudio.vz.gay',
-          target_url: 'https://lensastudio.vz.gay/',
+          source_host: 'lensastudio.code.vz.gay',
+          target_url: 'https://lensastudio.code.vz.gay/',
           service_id: 'lensastudio',
         },
         {
@@ -204,7 +228,7 @@ async function handleApiAssets(pathname: string, env: WorkerEnv): Promise<Respon
 }
 
 function handleDynamicRobots(origin: string): Response {
-  const body = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
+  const body = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
@@ -214,12 +238,107 @@ function handleDynamicRobots(origin: string): Response {
 }
 
 function handleDynamicSitemap(origin: string): Response {
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${origin}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+  const itemUrls = SEO_CATALOG_ITEMS.map(
+    (item) =>
+      `  <url>\n    <loc>${origin}/code/${item.slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${item.status === 'live' ? '0.9' : '0.7'}</priority>\n  </url>`
+  ).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${origin}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n${itemUrls}\n</urlset>\n`;
+
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=3600',
     },
+  });
+}
+
+function rewriteItemHtml(
+  response: Response,
+  seoItem: SeoCatalogItemMeta,
+  origin: string
+): Response {
+  if (typeof HTMLRewriter === 'undefined') {
+    return response;
+  }
+
+  const itemUrl = `${origin}/code/${seoItem.slug}`;
+  const itemTitle = seoItem.title.id;
+  const itemDescription = seoItem.description.id;
+  const ogImageUrl = `${origin}/og-banner.jpg`;
+  const ogImageAlt = `${seoItem.name} — VZ Codeplace (${seoItem.primaryDomain})`;
+  const itemJsonLd = escapeJsonLdForHtml(buildItemJsonLd(seoItem, origin));
+
+  const rewritten = new HTMLRewriter()
+    .on('title', {
+      element(el) {
+        el.setInnerContent(itemTitle);
+      },
+    })
+    .on('meta[name="description"]', {
+      element(el) {
+        el.setAttribute('content', itemDescription);
+      },
+    })
+    .on('link[rel="canonical"]', {
+      element(el) {
+        el.setAttribute('href', itemUrl);
+      },
+    })
+    .on('meta[property="og:url"]', {
+      element(el) {
+        el.setAttribute('content', itemUrl);
+      },
+    })
+    .on('meta[property="og:title"]', {
+      element(el) {
+        el.setAttribute('content', itemTitle);
+      },
+    })
+    .on('meta[property="og:description"]', {
+      element(el) {
+        el.setAttribute('content', itemDescription);
+      },
+    })
+    .on('meta[property="og:image"]', {
+      element(el) {
+        el.setAttribute('content', ogImageUrl);
+      },
+    })
+    .on('meta[property="og:image:alt"]', {
+      element(el) {
+        el.setAttribute('content', ogImageAlt);
+      },
+    })
+    .on('meta[name="twitter:title"]', {
+      element(el) {
+        el.setAttribute('content', itemTitle);
+      },
+    })
+    .on('meta[name="twitter:description"]', {
+      element(el) {
+        el.setAttribute('content', itemDescription);
+      },
+    })
+    .on('meta[name="twitter:image"]', {
+      element(el) {
+        el.setAttribute('content', ogImageUrl);
+      },
+    })
+    .on('script#vz-structured-data', {
+      element(el) {
+        el.setInnerContent(itemJsonLd, { html: true });
+      },
+    })
+    .transform(response);
+
+  const headers = new Headers(rewritten.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'public, max-age=300, s-maxage=900');
+
+  return new Response(rewritten.body, {
+    status: 200,
+    headers,
   });
 }
 
@@ -256,6 +375,17 @@ export default {
     }
     if (pathname === '/sitemap.xml') {
       return handleDynamicSitemap(origin);
+    }
+
+    if (pathname.startsWith('/code/')) {
+      const slug = pathname.slice('/code/'.length).replace(/\/+$/, '');
+      const seoItem = findSeoCatalogItem(slug);
+      if (!seoItem) {
+        return Response.redirect(`${origin}/`, 302);
+      }
+      const indexUrl = new URL('/index.html', url.origin);
+      const indexResponse = await env.ASSETS.fetch(new Request(indexUrl.toString(), request));
+      return rewriteItemHtml(indexResponse, seoItem, origin);
     }
 
     let assetResponse = await env.ASSETS.fetch(request);

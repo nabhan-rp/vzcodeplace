@@ -104,8 +104,8 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
   {
     id: 'lensastudio',
     slug: 'lensastudio',
-    primaryDomain: 'lensastudio.vz.gay',
-    launchUrl: 'https://lensastudio.vz.gay',
+    primaryDomain: 'lensastudio.code.vz.gay',
+    launchUrl: 'https://lensastudio.code.vz.gay',
     category: 'creative_media',
     stackTags: ['react_ts', 'nextjs_fullstack'],
     status: 'live',
@@ -118,15 +118,15 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Visual Studio & Curated Media Web App',
     },
     description: {
-      id: 'Aplikasi web showcase kreatif yang tersedia aktif di lensastudio.vz.gay, menghadirkan manajemen galeri foto resolusi tinggi, metadata EXIF, dan tata letak portofolio bersih.',
-      en: 'Live creative web showcase at lensastudio.vz.gay featuring high-resolution gallery curation, EXIF metadata handling, and distraction-free portfolio layouts.',
+      id: 'Aplikasi web showcase kreatif di bawah *.code.vz.gay yang aktif di lensastudio.code.vz.gay, menghadirkan manajemen galeri foto resolusi tinggi, metadata EXIF, dan tata letak portofolio bersih.',
+      en: 'Live creative web showcase under *.code.vz.gay active at lensastudio.code.vz.gay featuring high-resolution gallery curation, EXIF metadata handling, and distraction-free portfolio layouts.',
     },
     architectureNotes: {
-      id: 'Aktif di lensastudio.vz.gay dengan kompresi gambar WebP/AVIF adaptif dan penyajian aset edge berlatensi rendah.',
-      en: 'Live at lensastudio.vz.gay featuring adaptive WebP/AVIF image delivery and low-latency edge asset caching.',
+      id: 'Aktif di lensastudio.code.vz.gay dengan kompresi gambar WebP/AVIF adaptif dan penyajian aset edge berlatensi rendah.',
+      en: 'Live at lensastudio.code.vz.gay featuring adaptive WebP/AVIF image delivery and low-latency edge asset caching.',
     },
     deploymentTargets: ['Cloudflare Pages', 'Cloudflare R2', 'Static / Edge CDN'],
-    clientDomainPatterns: ['lensastudio.vz.gay', '*.code.vz.gay'],
+    clientDomainPatterns: ['lensastudio.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
         label: { id: 'Pipeline Media Ringan', en: 'Lean Media Pipeline' },
@@ -323,7 +323,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Under active development under *.code.vz.gay featuring isolated edge API routes, proxy origin guards, and idempotent D1 migrations.',
     },
     deploymentTargets: ['Cloudflare Workers', 'Cloudflare Pages', 'Cloudflare D1 + KV'],
-    clientDomainPatterns: ['*.code.vz.gay', '*.app.vz.gay'],
+    clientDomainPatterns: ['saas-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
         label: { id: 'Autentikasi Terisolasi', en: 'Isolated SSO Session' },
@@ -367,15 +367,15 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Multi-Domain Publishing & Blog Template',
     },
     description: {
-      id: 'Template sistem publikasi artikel, RSS/Atom, dan halaman dokumentasi ringan yang dirancang untuk pemetaan domain kustom seperti *.kaca.blog dan *.blog.vz.gay.',
-      en: 'Lightweight editorial publishing, RSS/Atom feed, and documentation starter engineered for custom domain mapping such as *.kaca.blog and *.blog.vz.gay.',
+      id: 'Template sistem publikasi artikel, RSS/Atom, dan halaman dokumentasi ringan yang dirancang untuk pemetaan domain kustom seperti *.kaca.blog maupun *.code.vz.gay.',
+      en: 'Lightweight editorial publishing, RSS/Atom feed, and documentation starter engineered for custom domain mapping such as *.kaca.blog and *.code.vz.gay.',
     },
     architectureNotes: {
       id: 'Mendukung penyimpanan artikel Markdown/MDX, optimasi baca tipografi editorial, serta ekspor arsip artikel ke format PDF dan Markdown bundel.',
       en: 'Supports Markdown/MDX article storage, editorial typography, and clean article bundle export to PDF and Markdown.',
     },
     deploymentTargets: ['Cloudflare Pages', 'Vercel', 'Node.js Edge'],
-    clientDomainPatterns: ['blog-kit.code.vz.gay', '*.kaca.blog', '*.blog.vz.gay'],
+    clientDomainPatterns: ['blog-kit.code.vz.gay', '*.kaca.blog', '*.code.vz.gay'],
     highlights: [
       {
         label: { id: 'Pemetaan Domain Kustom', en: 'Custom Domain Routing' },
@@ -399,7 +399,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         en: 'Go-Blog Editorial Kit makes launching independent publications or multi-author blogs fast with sub-50ms edge TTFB.',
       },
       requirements: ['Node.js >= 20', 'Cloudflare KV Namespace (redirect & host map)'],
-      envTemplate: `PRIMARY_BLOG_HOST="kaca.blog"\nCANONICAL_ORIGIN="https://go-blog.vz.gay"`,
+      envTemplate: `PRIMARY_BLOG_HOST="kaca.blog"\nCANONICAL_ORIGIN="https://blog-kit.code.vz.gay"`,
       quickstartCommands: `npm install\nnpm run build\nnpx wrangler pages deploy dist`,
     },
   },
@@ -451,7 +451,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         en: 'Built for creators and product teams who want branded shortlinks and bio pages without recurring SaaS overhead.',
       },
       requirements: ['Cloudflare Workers', 'KV Namespace (LINKS_KV)'],
-      envTemplate: `SHORTLINK_BASE="https://links.vz.gay"\nALLOW_CUSTOM_SLUGS="true"`,
+      envTemplate: `SHORTLINK_BASE="https://links-kit.code.vz.gay"\nALLOW_CUSTOM_SLUGS="true"`,
       quickstartCommands: `npm install\nwrangler kv namespace create LINKS_KV\nnpm run deploy`,
     },
   },
@@ -479,7 +479,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Marked Coming Soon alongside the core nurdb.vz.gay release roadmap. Preview docs cover Grids, Synapse, and Lenses schema structures.',
     },
     deploymentTargets: ['Browser IndexedDB / OPFS', 'Cloudflare Workers', 'NurDB (Coming Soon)'],
-    clientDomainPatterns: ['nurdb-kit.code.vz.gay', 'nurdb.vz.gay'],
+    clientDomainPatterns: ['nurdb-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
         label: { id: 'Status Ekosistem NurDB', en: 'NurDB Ecosystem Status' },
@@ -531,7 +531,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Coming Soon. Designed for envelope compatibility with MyVault (myvault.app.vz.gay) .enc files for offline decryption portability.',
     },
     deploymentTargets: ['Cloudflare Workers + R2', 'PHP / S3 Presigned Gateway'],
-    clientDomainPatterns: ['vault-kit.code.vz.gay', 'myvault.app.vz.gay'],
+    clientDomainPatterns: ['vault-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
         label: { id: 'Zero-Knowledge Upload', en: 'Zero-Knowledge Upload' },

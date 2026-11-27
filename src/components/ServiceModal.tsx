@@ -5,10 +5,12 @@ import {
   Copy,
   Eye,
   FileCode2,
+  Link2,
   Scale,
   Terminal,
   X,
 } from 'lucide-react';
+import { CODEPLACE_DOMAIN } from '../data/codeplaceCatalog';
 import { UI_COPY, type Language } from '../data/i18n';
 import type { CodeplaceItem } from '../data/services';
 import { ServiceIcon } from './ServiceIcon';
@@ -86,6 +88,7 @@ export function ServiceModal({
   const isLive = item.status === 'live';
   const showStatusNotice = item.status === 'development' || item.status === 'coming_soon';
   const stackText = item.stackTags.map((s) => t.catalog.stacks[s]).join(' · ');
+  const itemShareUrl = `https://${CODEPLACE_DOMAIN}/code/${item.slug}`;
 
   return (
     <div
@@ -479,14 +482,33 @@ export function ServiceModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 sm:px-6 border-t border-slate-200 dark:border-[#232732] bg-slate-50 dark:bg-[#0E1117] flex flex-wrap items-center justify-end gap-3">
+        <div className="p-4 sm:px-6 border-t border-slate-200 dark:border-[#232732] bg-slate-50 dark:bg-[#0E1117] flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
-            onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white hover:bg-slate-100 dark:bg-[#1E232F] dark:hover:bg-[#272D3C] border border-slate-200 dark:border-[#2A303E] rounded-lg transition-colors cursor-pointer"
+            onClick={() => handleCopy(itemShareUrl)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-white hover:bg-slate-100 dark:bg-[#161B24] dark:hover:bg-[#1E2430] border border-slate-200 dark:border-[#2A303E] rounded-lg transition-colors cursor-pointer"
           >
-            {t.detailModal.close}
+            {copiedText === itemShareUrl ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span>{t.detailModal.linkCopied}</span>
+              </>
+            ) : (
+              <>
+                <Link2 className="w-3.5 h-3.5" />
+                <span>{t.detailModal.copyLink}</span>
+              </>
+            )}
           </button>
+
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white hover:bg-slate-100 dark:bg-[#1E232F] dark:hover:bg-[#272D3C] border border-slate-200 dark:border-[#2A303E] rounded-lg transition-colors cursor-pointer"
+            >
+              {t.detailModal.close}
+            </button>
 
           {isLive && (
             <>
@@ -513,6 +535,7 @@ export function ServiceModal({
               </a>
             </>
           )}
+          </div>
         </div>
       </div>
     </div>

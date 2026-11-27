@@ -114,6 +114,8 @@ export const UI_COPY = {
       sponsorLabel: 'Sponsor Infrastruktur',
       copy: 'Salin',
       copied: 'Tersalin',
+      copyLink: 'Salin Tautan Item',
+      linkCopied: 'Tautan Tersalin',
       devNotice:
         'Template atau skrip ini sedang dalam tahap pengembangan (Under Development). Spesifikasi arsitektur, README awal, dan rencana lisensi sudah dapat ditinjau.',
       comingSoonNotice:
@@ -245,6 +247,11 @@ export const UI_COPY = {
           'Nyatakan cakupan lisensi serta dukungan stack (React, Next.js, Edge, atau PHP/Laravel) secara transparan.',
         ],
         ctaBtn: 'Ajukan Skrip Sekarang',
+      },
+      faq: {
+        title: 'Pertanyaan Umum (FAQ)',
+        subtitle:
+          'Penjelasan ringkas mengenai konvensi subdomain *.code.vz.gay vs layanan inti, lisensi, SSO, dan alur pengajuan.',
       },
     },
     ssoModal: {
@@ -399,6 +406,8 @@ export const UI_COPY = {
       sponsorLabel: 'Infrastructure Sponsor',
       copy: 'Copy',
       copied: 'Copied',
+      copyLink: 'Copy Item Link',
+      linkCopied: 'Link Copied',
       devNotice:
         'This template or script is currently Under Development. Architecture specs, initial README, and planned licensing are available to inspect.',
       comingSoonNotice:
@@ -530,6 +539,11 @@ export const UI_COPY = {
           'Specify clear license tiers and supported stacks (React, Next.js, Edge, or PHP/Laravel).',
         ],
         ctaBtn: 'Submit a Script',
+      },
+      faq: {
+        title: 'Frequently Asked Questions',
+        subtitle:
+          'Quick answers covering *.code.vz.gay domain rules vs core ecosystem services, licensing, SSO, and code submissions.',
       },
     },
     ssoModal: {

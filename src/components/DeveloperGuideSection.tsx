@@ -11,6 +11,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { UI_COPY, type Language } from '../data/i18n';
+import { SEO_FAQ_ENTRIES } from '../data/seoCatalog';
 
 type GuideTab = 'quickstart' | 'sso' | 'licensing' | 'submission';
 
@@ -315,6 +316,34 @@ export function DeveloperGuideSection({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Visible FAQ Block (Synced with FAQPage JSON-LD) */}
+      <div className="pt-2 space-y-4">
+        <div className="max-w-2xl">
+          <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {t.faq.title}
+          </h3>
+          <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            {t.faq.subtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {SEO_FAQ_ENTRIES.map((faq) => (
+            <article
+              key={faq.question.en}
+              className="p-5 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] space-y-2"
+            >
+              <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-white leading-snug">
+                {faq.question[lang]}
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {faq.answer[lang]}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
