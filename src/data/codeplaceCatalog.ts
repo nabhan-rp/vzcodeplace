@@ -96,9 +96,9 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'OmniPost AI dirancang sebagai proyek kode sumber ringkas untuk tim media dan kreator yang membutuhkan alur penulisan berbasis AI tanpa ketergantungan backend berat.',
         en: 'OmniPost AI is structured as a lean full-stack template for media teams and creators needing AI-assisted drafting without heavy backend lock-in.',
       },
-      requirements: ['Node.js >= 20', 'Cloudflare Workers / Pages CLI', 'Gemini API Key'],
-      envTemplate: `GEMINI_API_KEY="your-api-key"\nPUBLIC_APP_DOMAIN="omnipostai.code.vz.gay"\nWEBHOOK_SIGNING_SECRET="change-me"`,
-      quickstartCommands: `npm install\nnpx wrangler pages dev dist --port 3000\nnpm run build`,
+      requirements: ['Node.js >= 20', 'Edge Hosting CLI', 'AI Provider API Key'],
+      envTemplate: `GEMINI_API_KEY="your-api-key"\nPUBLIC_APP_DOMAIN="https://your-app-domain.example"\nWEBHOOK_SIGNING_SECRET="replace-with-strong-secret"`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpm run dev -- --port 3000 --strictPort\nnpm run build`,
     },
   },
   {
@@ -149,9 +149,9 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'LensaStudio memisahkan lapisan penyajian galeri statis dari penyimpanan objek R2 sehingga koleksi ribuan foto tetap responsif.',
         en: 'LensaStudio decouples the static gallery presentation layer from R2 object storage so large photo sets stay fast.',
       },
-      requirements: ['Node.js >= 20', 'Cloudflare R2 Bucket (optional for uploads)'],
-      envTemplate: `VITE_SITE_DOMAIN="lensastudio.vz.gay"\nR2_PUBLIC_BASE_URL="https://cdn.vz.gay"`,
-      quickstartCommands: `npm install\nnpm run dev\nnpm run build`,
+      requirements: ['Node.js >= 20', 'S3 / R2 Object Storage Bucket (opsional)'],
+      envTemplate: `VITE_SITE_DOMAIN="https://your-gallery-domain.example"\nMEDIA_PUBLIC_BASE_URL="https://cdn.example.com"`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpm run dev -- --port 3000 --strictPort\nnpm run build`,
     },
   },
   {
@@ -242,6 +242,60 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       quickstartCommands: `composer install --no-dev --optimize-autoloader\nphp artisan migrate --seed\nnpm run build`,
     },
   },
+  {
+    id: 'wiyataxlms',
+    slug: 'wiyataxlms',
+    primaryDomain: 'wiyataxlms.orgz.top',
+    launchUrl: 'https://wiyataxlms.orgz.top',
+    altDomains: ['wiyataxlms.code.vz.gay'],
+    category: 'saas_starters',
+    stackTags: ['react_ts', 'cloudflare_edge'],
+    status: 'live',
+    iconName: 'graduation-cap',
+    version: '1.3.0',
+    featuredDemo: true,
+    name: { id: 'WiyataxLMS', en: 'WiyataxLMS' },
+    shortType: {
+      id: 'Sistem Manajemen Pembelajaran (LMS) Web Modern',
+      en: 'Modern Web Learning Management System (LMS)',
+    },
+    description: {
+      id: 'Aplikasi Learning Management System (LMS) aktif di wiyataxlms.orgz.top (dengan alias pengalihan wiyataxlms.code.vz.gay) untuk pengelolaan kelas, modul materi terstruktur, evaluasi kuis, dan pelacakan progres belajar.',
+      en: 'Live Learning Management System (LMS) at wiyataxlms.orgz.top (with wiyataxlms.code.vz.gay redirect alias) for class management, structured course modules, quiz assessments, and learner progress tracking.',
+    },
+    architectureNotes: {
+      id: 'Berjalan aktif di wiyataxlms.orgz.top sementara wiyataxlms.code.vz.gay dialihkan (301 redirect) ke domain utama tersebut. Mendukung pemisahan peran pengajar/peserta dan ekspor rekap nilai CSV/XLSX.',
+      en: 'Live at wiyataxlms.orgz.top with wiyataxlms.code.vz.gay configured as a 301 redirect alias. Supports instructor/student role separation and CSV/XLSX gradebook exports.',
+    },
+    deploymentTargets: ['Cloudflare Workers / Pages', 'Static + Edge API', 'Custom Domain (*.orgz.top)'],
+    clientDomainPatterns: ['wiyataxlms.orgz.top', 'wiyataxlms.code.vz.gay'],
+    highlights: [
+      {
+        label: { id: 'Manajemen Kelas & Modul', en: 'Course & Module Management' },
+        value: {
+          id: 'Pengelolaan silabus bertingkat, distribusi materi belajar, penjadwalan tugas, serta pemantauan kemajuan peserta.',
+          en: 'Structured syllabus organization, learning material delivery, assignment workflows, and learner completion tracking.',
+        },
+      },
+      {
+        label: { id: 'Routing Domain & Alias', en: 'Domain & Redirect Aliasing' },
+        value: {
+          id: 'wiyataxlms.code.vz.gay mengarahkan pengunjung langsung ke portal aktif wiyataxlms.orgz.top dengan URL kanonikal tunggal.',
+          en: 'wiyataxlms.code.vz.gay routes seamlessly to the active wiyataxlms.orgz.top portal with a single canonical origin.',
+        },
+      },
+    ],
+    licenseTiers: STANDARD_LICENSE_TIERS,
+    readme: {
+      overview: {
+        id: 'WiyataxLMS dirancang ringan dan responsif untuk lembaga pelatihan, sekolah, maupun akademi daring yang membutuhkan portal pembelajaran mandiri tanpa beban infrastruktur kompleks.',
+        en: 'WiyataxLMS is built lightweight and responsive for training centers, schools, and online academies needing a self-hosted learning portal without heavy infrastructure.',
+      },
+      requirements: ['Node.js >= 20', 'Edge / Static Hosting', 'SSO / Auth Provider (opsional)'],
+      envTemplate: `VITE_APP_TITLE="WiyataxLMS"\nVITE_CANONICAL_ORIGIN="https://wiyataxlms.orgz.top"\nVITE_AUTH0_DOMAIN="accounts.vz.gay"`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpm run dev -- --port 3000 --strictPort\nnpm run build`,
+    },
+  },
 
   // Curated Upcoming Code Templates & Scripts (*.code.vz.gay)
   {
@@ -289,12 +343,12 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
     licenseTiers: STANDARD_LICENSE_TIERS,
     readme: {
       overview: {
-        id: 'Template dasar yang digunakan oleh layanan hub ekosistem vz.gay—dirancang agar dapat disalin untuk proyek SaaS baru dalam hitungan menit.',
-        en: 'Core starter powering vz.gay hub portals—packaged so new SaaS micro-products ship in minutes with zero server maintenance.',
+        id: 'Template dasar untuk meluncurkan proyek SaaS multi-tenant lengkap dengan autentikasi SSO, manajemen tema Terang/Gelap, serta struktur lokalisasi ID/EN.',
+        en: 'Core starter for launching multi-tenant SaaS products complete with SSO authentication, Light/Dark theming, and ID/EN localization out of the box.',
       },
       requirements: ['Node.js >= 20', 'Wrangler CLI >= 3.80', 'Auth0 SPA Client ID'],
       envTemplate: `VITE_AUTH0_DOMAIN="accounts.vz.gay"\nVITE_AUTH0_CLIENT_ID="your-spa-client-id"\nVITE_ACCOUNT_PORTAL_URL="https://myaccount.vz.gay"`,
-      quickstartCommands: `npm install\nwrangler d1 execute vz_db --local --file=./schema.sql\nnpm run dev`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpx wrangler d1 execute your-app-db --local --file=./schema.sql\nnpm run dev -- --port 3000 --strictPort`,
     },
   },
   {
@@ -450,7 +504,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       },
       requirements: ['TypeScript >= 5.5', 'NurDB SDK (Coming Soon)'],
       envTemplate: `NURDB_VAULT_MODE="local-first"\nNURDB_ENDPOINT="https://nurdb.vz.gay/v1/[vault-id]"`,
-      quickstartCommands: `# Coming Soon — pratinjau struktur paket\nnpm install\nnpm run typecheck`,
+      quickstartCommands: `# Coming Soon — verifikasi tipe skema lokal\nnpm install\nnpm run lint`,
     },
   },
   {
@@ -500,9 +554,9 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'Skrip utilitas keamanan untuk tim kecil yang perlu berbagi dokumen sensitif tanpa menyimpan berkas mentah di server.',
         en: 'Security utility script for small teams sharing sensitive documents without storing plaintext files on the server.',
       },
-      requirements: ['Cloudflare R2 Bucket', 'WebCrypto API Browser Support'],
-      envTemplate: `R2_BUCKET_NAME="vz-encrypted-vault"\nMAX_UPLOAD_MB="50"\nDEFAULT_TTL_SECONDS="3600"`,
-      quickstartCommands: `# Coming Soon — konfigurasi awal Wrangler R2\nwrangler r2 bucket create vz-encrypted-vault\nnpm run dev`,
+      requirements: ['Object Storage (S3 / R2)', 'WebCrypto API Browser Support'],
+      envTemplate: `VAULT_BUCKET_NAME="your-encrypted-vault"\nMAX_UPLOAD_MB="50"\nDEFAULT_TTL_SECONDS="3600"`,
+      quickstartCommands: `# Coming Soon — konfigurasi bucket penyimpanan & dev lokal\nnpm install\nnpm run dev -- --port 3000 --strictPort`,
     },
   },
 ];

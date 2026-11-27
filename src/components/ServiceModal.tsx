@@ -255,6 +255,17 @@ export function ServiceModal({
                   </div>
                 </div>
 
+                {item.altDomains && item.altDomains.length > 0 && (
+                  <div className="p-4 rounded-xl border border-slate-200 dark:border-[#232732] sm:col-span-2">
+                    <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {t.detailModal.altDomainsLabel}
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                      {item.altDomains.join(' · ')}
+                    </div>
+                  </div>
+                )}
+
                 {item.sponsor && (
                   <div className="p-4 rounded-xl border border-slate-200 dark:border-[#232732] sm:col-span-2">
                     <div className="text-xs font-medium text-slate-500 dark:text-slate-400">

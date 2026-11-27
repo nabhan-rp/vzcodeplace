@@ -27,7 +27,6 @@ function AppShell({ auth0Config }: AppShellProps) {
   const {
     bookmarkedIds,
     recentViewed,
-    submissions,
     isBookmarked,
     toggleBookmark,
     recordView,
@@ -93,7 +92,11 @@ function AppShell({ auth0Config }: AppShellProps) {
     setSubmitDrawerOpen(true);
   }, []);
 
-  const userDisplayName = user?.name || user?.nickname || user?.email || 'VZ Developer';
+  const userDisplayName =
+    user?.name ||
+    user?.nickname ||
+    user?.email ||
+    (lang === 'id' ? 'Akun Pengguna' : 'Account');
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-slate-900 dark:bg-[#0B0D11] dark:text-slate-100">
@@ -132,6 +135,7 @@ function AppShell({ auth0Config }: AppShellProps) {
           onInspectItem={handleInspectItem}
           onLaunchDemo={handleLaunchDemo}
           onOpenSubmitDrawer={handleOpenSubmitDrawer}
+          onOpenSso={() => setSsoOpen(true)}
         />
       </main>
 
@@ -171,7 +175,6 @@ function AppShell({ auth0Config }: AppShellProps) {
         isOpen={submitDrawerOpen}
         lang={lang}
         prefillItem={submitPrefillItem}
-        submissions={submissions}
         onAddSubmission={addSubmission}
         onClose={() => setSubmitDrawerOpen(false)}
       />
@@ -202,7 +205,9 @@ export default function App() {
       clientId={auth0Config.clientId}
       authorizationParams={{
         redirect_uri: auth0Config.redirectUri,
+        scope: 'openid profile email',
       }}
+      useRefreshTokens={true}
       cacheLocation="memory"
       onRedirectCallback={handleRedirectCallback}
     >

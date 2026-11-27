@@ -86,7 +86,11 @@ export function SsoModal({
   };
 
   const safeAvatarUrl = isSafeHttpsUrl(user?.picture) ? user.picture : null;
-  const displayName = user?.name || user?.nickname || user?.email || 'VZ Developer';
+  const displayName =
+    user?.name ||
+    user?.nickname ||
+    user?.email ||
+    (lang === 'id' ? 'Akun Pengguna' : 'Account');
 
   return (
     <div

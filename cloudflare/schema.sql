@@ -45,4 +45,5 @@ CREATE TABLE IF NOT EXISTS codeplace_submissions (
 INSERT OR REPLACE INTO redirect_rules (id, source_host, target_url, status_code, service_id) VALUES
   ('redir-code-omnipostai', 'omnipostai.code.vz.gay', 'https://omnipostai.code.vz.gay/', 301, 'omnipostai'),
   ('redir-code-lensastudio', 'lensastudio.vz.gay', 'https://lensastudio.vz.gay/', 301, 'lensastudio'),
-  ('redir-code-jajanan', 'demo.jajanan.online', 'https://demo.jajanan.online/', 301, 'jajanan-selfhosted');
+  ('redir-code-jajanan', 'demo.jajanan.online', 'https://demo.jajanan.online/', 301, 'jajanan-selfhosted'),
+  ('redir-code-wiyataxlms', 'wiyataxlms.code.vz.gay', 'https://wiyataxlms.orgz.top/', 301, 'wiyataxlms');

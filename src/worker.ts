@@ -167,6 +167,12 @@ async function handleApiRedirects(env: WorkerEnv): Promise<Response> {
           target_url: 'https://demo.jajanan.online/',
           service_id: 'jajanan-selfhosted',
         },
+        {
+          id: 'redir-code-wiyataxlms',
+          source_host: 'wiyataxlms.code.vz.gay',
+          target_url: 'https://wiyataxlms.orgz.top/',
+          service_id: 'wiyataxlms',
+        },
       ],
     }),
     {

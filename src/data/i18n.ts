@@ -7,6 +7,7 @@ export const UI_COPY = {
     nav: {
       catalog: 'Katalog',
       liveDemos: 'Live Demo',
+      guide: 'Panduan',
       submitCode: 'Ajukan Kode',
       mainPortal: 'Portal vz.gay',
       signIn: 'Masuk SSO',
@@ -25,7 +26,7 @@ export const UI_COPY = {
       subtitle:
         'Temukan kode sumber siap pakai, boilerplate edge Cloudflare, dan demo aplikasi langsung di bawah *.code.vz.gay. Dilengkapi pratinjau README, lisensi transparan, serta formulir pengajuan pengembang.',
       searchPlaceholder:
-        'Cari kode sumber, stack, atau demo (misal: omnipostai, lensastudio, jajanan, edge)...',
+        'Cari kode sumber, stack, atau demo (misal: omnipostai, wiyataxlms, lensastudio, jajanan)...',
       searchSubmit: 'Cari',
       searchClear: 'Reset',
       searchHint: 'Tekan / untuk fokus · Cmd/Ctrl+K peluncur cepat · Enter cari di search.vz.gay',
@@ -143,12 +144,10 @@ export const UI_COPY = {
       subtitle:
         'Publikasikan skrip ke VZ Codeplace atau ajukan kebutuhan kode kustom untuk bisnis Anda.',
       close: 'Tutup',
-      tabForm: 'Formulir',
-      tabQueue: 'Antrean & Ekspor',
       modeSubmit: 'Ajukan Listing Kode',
       modeRequest: 'Pesan Kode / Setup',
       fieldProjectTitle: 'Nama Skrip / Proyek',
-      fieldProjectPlaceholder: 'Misal: SaaS Invoice Edge Kit',
+      fieldProjectPlaceholder: 'Misal: SaaS Invoice Starter Kit',
       fieldEmail: 'Email Pengembang / Kontak',
       fieldEmailPlaceholder: 'nama@domain.com',
       fieldStack: 'Tech Stack Utama',
@@ -162,26 +161,91 @@ export const UI_COPY = {
       submitting: 'Mengirim...',
       validationError: 'Harap lengkapi nama proyek, email valid, dan deskripsi minimal 10 karakter.',
       urlValidationError: 'Tautan demo/repositori harus diawali https:// yang valid.',
-      successBannerTitle: 'Pengajuan berhasil dicatat',
-      successBannerEdge: 'Diterima oleh endpoint /api/submissions.',
-      successBannerLocal: 'Tersimpan di draf sesi lokal (mode pratinjau tanpa Worker D1).',
-      deliveryD1Label: 'Cloudflare D1',
-      deliveryChannelsLabel: 'Saluran Notifikasi Aktif',
-      deliveryNoneLabel: 'Belum ada webhook/email rahasia yang diaktifkan di server',
-      directFallbackTitle: 'Atau kirim langsung tanpa backend:',
+      successBannerTitle: 'Pengajuan berhasil dikirim',
+      successBannerMessage:
+        'Terima kasih. Tim VZ Codeplace telah menerima detail pengajuan Anda dan akan menindaklanjuti melalui email kontak.',
+      directFallbackTitle: 'Atau hubungi langsung melalui kanal berikut:',
       openSupportBtn: 'Buka support.vz.gay',
       openMailtoBtn: 'Kirim via Email',
-      recentSubmissionsTitle: 'Riwayat Pengajuan Sesi Ini',
-      queueEmpty: 'Belum ada pengajuan pada sesi ini. Kirim formulir atau muat antrean D1 di bawah.',
-      exportCsvBtn: 'Ekspor CSV',
-      exportJsonBtn: 'Ekspor JSON',
-      adminQueueTitle: 'Antrean Cloudflare D1 (Panel Admin)',
-      adminQueueHint:
-        'Masukkan ADMIN_SUBMISSIONS_TOKEN untuk membaca antrean penuh dari D1. Token hanya disimpan di memori tab ini.',
-      adminTokenPlaceholder: 'Masukkan ADMIN_SUBMISSIONS_TOKEN...',
-      loadQueueBtn: 'Muat Antrean D1',
-      loadingQueueBtn: 'Memuat...',
-      adminUnauthorized: 'Token admin tidak valid atau belum dikonfigurasi di server.',
+    },
+    developerGuide: {
+      title: 'Panduan Developer Umum',
+      subtitle:
+        'Dokumentasi lengkap untuk menginstal template, mengintegrasikan Auth0 SPA SDK, memilih cakupan lisensi, dan mengajukan karya ke VZ Codeplace.',
+      copy: 'Salin',
+      copied: 'Tersalin',
+      tabs: {
+        quickstart: 'Quickstart Template',
+        sso: 'Integrasi SSO SPA',
+        licensing: 'Lisensi & Hak Pakai',
+        submission: 'Syarat Pengajuan',
+      },
+      quickstart: {
+        intro:
+          'Setiap template di VZ Codeplace dirancang modular agar siap dijalankan secara lokal maupun di-deploy ke layanan hosting modern.',
+        steps: [
+          {
+            title: '01. Siapkan Runtime & Dependensi',
+            desc: 'Gunakan Node.js 20+ (atau PHP 8.2+ untuk paket Laravel) dan pasang paket dengan npm install.',
+          },
+          {
+            title: '02. Salin & Isi Variabel Lingkungan',
+            desc: 'Salin berkas .env.example menjadi .env. Pastikan hanya variabel publik yang memakai awalan VITE_ dan jangan pernah menyimpan API secret di kode frontend.',
+          },
+          {
+            title: '03. Jalankan Dev & Build Produksi',
+            desc: 'Kunci port pengembangan (--port 3000 --strictPort) agar URL callback autentikasi konsisten, lalu uji build produksi sebelum publikasi.',
+          },
+        ],
+        snippetTitle: 'Perintah Standar Setup Proyek React / Vite',
+      },
+      sso: {
+        intro:
+          'Template yang terhubung ke ekosistem vz.gay memakai paket resmi @auth0/auth0-react dengan PKCE dan Refresh Token Rotation.',
+        bullets: [
+          'Konfigurasikan Auth0Provider dengan domain accounts.vz.gay (atau domain tenant Anda), clientId aplikasi SPA, serta redirect_uri: window.location.origin.',
+          'Aktifkan useRefreshTokens={true} dengan cacheLocation="memory" agar sesi token rotasi tetap aman tanpa tersimpan di localStorage.',
+          'Daftarkan URL lokal (mis. http://localhost:3000) dan domain produksi pada Allowed Callback URLs, Allowed Logout URLs, dan Allowed Web Origins di pengaturan aplikasi Auth0 Anda.',
+          'Validasi jalur appState.returnTo agar hanya menerima path internal (diawali /) guna mencegah open redirect.',
+        ],
+        snippetTitle: 'Contoh Konfigurasi Auth0Provider & useAuth0',
+        testSsoBtn: 'Buka Modal SSO',
+      },
+      licensing: {
+        intro:
+          'Pilih tingkat lisensi sesuai jumlah domain dan model distribusi proyek Anda. Pembaruan lisensi atau setup khusus dapat diajukan kapan saja.',
+        tiers: [
+          {
+            name: 'Personal / Self-Hosted',
+            price: 'Mulai Rp 249.000',
+            limit: '1 domain aktif',
+            desc: 'Untuk situs pribadi, proyek internal non-klien, atau uji coba portofolio mandiri.',
+          },
+          {
+            name: 'Commercial Team',
+            price: 'Mulai Rp 649.000',
+            limit: 'Hingga 3 domain produksi',
+            desc: 'Cocok untuk produk SaaS berbayar, tim kecil, dan kustomisasi antarmuka penuh.',
+          },
+          {
+            name: 'Extended / Agency',
+            price: 'Mulai Rp 1.490.000',
+            limit: 'Domain klien tak terbatas',
+            desc: 'Mencakup hak instalasi untuk proyek klien tanpa batas serta panduan arsitektur awal.',
+          },
+        ],
+      },
+      submission: {
+        intro:
+          'Pengembang dapat mengajukan skrip, boilerplate, maupun showcase aktif untuk ditinjau masuk ke direktori codeplace.vz.gay.',
+        checklist: [
+          'Tautan pratinjau aktif wajib menggunakan HTTPS yang valid dan bisa diakses publik.',
+          'Sertakan README yang menjelaskan prasyarat sistem, contoh .env.example tanpa kredensial asli, serta perintah build.',
+          'Pastikan tidak ada kunci API privat, data akun tiruan, atau kredensial hardcoded di dalam kode sumber.',
+          'Nyatakan cakupan lisensi serta dukungan stack (React, Next.js, Edge, atau PHP/Laravel) secara transparan.',
+        ],
+        ctaBtn: 'Ajukan Skrip Sekarang',
+      },
     },
     ssoModal: {
       title: 'Akun & Autentikasi SSO',
@@ -229,6 +293,7 @@ export const UI_COPY = {
     nav: {
       catalog: 'Catalog',
       liveDemos: 'Live Demos',
+      guide: 'Guide',
       submitCode: 'Submit Code',
       mainPortal: 'vz.gay Portal',
       signIn: 'SSO Sign In',
@@ -247,7 +312,7 @@ export const UI_COPY = {
       subtitle:
         'Discover production-ready source code, Cloudflare edge boilerplates, and live showcase demos under *.code.vz.gay. Includes README previews, clear licensing, and developer submission workflows.',
       searchPlaceholder:
-        'Search source code, tech stack, or demos (e.g., omnipostai, lensastudio, jajanan, edge)...',
+        'Search source code, tech stack, or demos (e.g., omnipostai, wiyataxlms, lensastudio, jajanan)...',
       searchSubmit: 'Search',
       searchClear: 'Reset',
       searchHint: 'Press / to focus · Cmd/Ctrl+K quick launcher · Enter searches search.vz.gay',
@@ -361,10 +426,8 @@ export const UI_COPY = {
     },
     submissionDrawer: {
       title: 'Submit Code & Custom Requests',
-      subtitle: 'Propose a listing for VZ Codeplace or request bespoke development and deployment.',
+      subtitle: 'Propose a listing for VZ Codeplace or request bespoke development and setup.',
       close: 'Close',
-      tabForm: 'Submit Form',
-      tabQueue: 'Queue & Export',
       modeSubmit: 'Submit Code Listing',
       modeRequest: 'Request Custom Code',
       fieldProjectTitle: 'Script / Project Name',
@@ -383,26 +446,91 @@ export const UI_COPY = {
       validationError:
         'Please enter a project name, a valid email address, and notes of at least 10 characters.',
       urlValidationError: 'Demo or repository URL must be a valid https:// address.',
-      successBannerTitle: 'Submission recorded',
-      successBannerEdge: 'Accepted by the /api/submissions edge endpoint.',
-      successBannerLocal: 'Saved to local session drafts (preview mode without Worker D1).',
-      deliveryD1Label: 'Cloudflare D1',
-      deliveryChannelsLabel: 'Active Notification Channels',
-      deliveryNoneLabel: 'No server webhook/email secrets configured yet',
-      directFallbackTitle: 'Or send directly without backend:',
+      successBannerTitle: 'Submission received',
+      successBannerMessage:
+        'Thank you. The VZ Codeplace team has recorded your inquiry and will follow up via email.',
+      directFallbackTitle: 'Or reach out directly:',
       openSupportBtn: 'Open support.vz.gay',
       openMailtoBtn: 'Send via Email',
-      recentSubmissionsTitle: 'Session Submissions',
-      queueEmpty: 'No submissions in this session yet. Submit the form or load the D1 queue below.',
-      exportCsvBtn: 'Export CSV',
-      exportJsonBtn: 'Export JSON',
-      adminQueueTitle: 'Cloudflare D1 Queue (Admin Panel)',
-      adminQueueHint:
-        'Enter ADMIN_SUBMISSIONS_TOKEN to load all D1 records. The token stays in tab memory only.',
-      adminTokenPlaceholder: 'Enter ADMIN_SUBMISSIONS_TOKEN...',
-      loadQueueBtn: 'Load D1 Queue',
-      loadingQueueBtn: 'Loading...',
-      adminUnauthorized: 'Admin token is invalid or not configured on the server.',
+    },
+    developerGuide: {
+      title: 'Public Developer Guide',
+      subtitle:
+        'Complete documentation for setting up templates, integrating the Auth0 SPA SDK, choosing license scopes, and submitting scripts to VZ Codeplace.',
+      copy: 'Copy',
+      copied: 'Copied',
+      tabs: {
+        quickstart: 'Template Quickstart',
+        sso: 'SPA SSO Integration',
+        licensing: 'Licensing & Scope',
+        submission: 'Submission Checklist',
+      },
+      quickstart: {
+        intro:
+          'Every template on VZ Codeplace follows a modular structure ready for local development and modern hosting deployment.',
+        steps: [
+          {
+            title: '01. Install Runtime & Dependencies',
+            desc: 'Use Node.js 20+ (or PHP 8.2+ for Laravel packages) and install dependencies cleanly via npm install.',
+          },
+          {
+            title: '02. Configure Environment Variables',
+            desc: 'Copy .env.example to .env. Prefix only public client keys with VITE_ and keep private API credentials strictly out of client bundles.',
+          },
+          {
+            title: '03. Lock Dev Port & Verify Build',
+            desc: 'Pin the local dev port (--port 3000 --strictPort) so OAuth callbacks match reliably, then verify production bundling with npm run build.',
+          },
+        ],
+        snippetTitle: 'Standard React / Vite Project Setup Commands',
+      },
+      sso: {
+        intro:
+          'Templates integrated with the vz.gay ecosystem use the official @auth0/auth0-react SDK with PKCE and Refresh Token Rotation.',
+        bullets: [
+          'Configure Auth0Provider with domain accounts.vz.gay (or your tenant domain), your SPA clientId, and redirect_uri: window.location.origin.',
+          'Enable useRefreshTokens={true} alongside cacheLocation="memory" so rotated refresh tokens remain protected from localStorage XSS risks.',
+          'Register local dev URLs (e.g., http://localhost:3000) and production domains under Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins in Auth0.',
+          'Validate appState.returnTo strictly for relative paths starting with / before updating browser history.',
+        ],
+        snippetTitle: 'Auth0Provider & useAuth0 Integration Example',
+        testSsoBtn: 'Open SSO Modal',
+      },
+      licensing: {
+        intro:
+          'Select the license tier matching your deployment count and commercial distribution needs. Upgrades or custom builds can be requested anytime.',
+        tiers: [
+          {
+            name: 'Personal / Self-Hosted',
+            price: 'From $19',
+            limit: '1 live domain',
+            desc: 'Designed for personal websites, non-client internal utilities, and self-hosted portfolios.',
+          },
+          {
+            name: 'Commercial Team',
+            price: 'From $45',
+            limit: 'Up to 3 production domains',
+            desc: 'Built for paid commercial SaaS apps, small product teams, and full source customization.',
+          },
+          {
+            name: 'Extended / Agency',
+            price: 'From $99',
+            limit: 'Unlimited client domains',
+            desc: 'Grants unlimited client installations plus priority architecture onboarding guidance.',
+          },
+        ],
+      },
+      submission: {
+        intro:
+          'Independent developers can submit production scripts, starter kits, or live showcases for inclusion in codeplace.vz.gay.',
+        checklist: [
+          'Live preview URLs must resolve over valid HTTPS and remain publicly accessible.',
+          'Provide a complete README covering system requirements, sanitized .env.example placeholders, and verified build commands.',
+          'Ensure zero private API secrets, dummy user credentials, or hardcoded tokens exist in the codebase.',
+          'Specify clear license tiers and supported stacks (React, Next.js, Edge, or PHP/Laravel).',
+        ],
+        ctaBtn: 'Submit a Script',
+      },
     },
     ssoModal: {
       title: 'Account & SSO Authentication',

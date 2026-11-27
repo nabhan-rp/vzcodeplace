@@ -19,9 +19,6 @@ export interface CodeplaceSubmission {
   licenseModel: string;
   notes: string;
   submittedAt: number;
-  syncedToEdge: boolean;
-  savedToD1?: boolean;
-  notifiedChannels?: string[];
 }
 
 const BOOKMARKS_KEY = 'vz_codeplace_bookmarks';

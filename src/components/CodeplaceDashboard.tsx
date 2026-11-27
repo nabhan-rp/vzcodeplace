@@ -25,6 +25,7 @@ import type {
   ServiceStatus,
 } from '../data/services';
 import type { RecentViewedEntry } from '../hooks/useCodeplaceState';
+import { DeveloperGuideSection } from './DeveloperGuideSection';
 import { ServiceIcon } from './ServiceIcon';
 
 export type CatalogCategoryFilter = 'all' | CodeplaceCategory;
@@ -42,6 +43,7 @@ interface CodeplaceDashboardProps {
   onInspectItem: (item: CodeplaceItem) => void;
   onLaunchDemo: (item: CodeplaceItem) => void;
   onOpenSubmitDrawer: (prefillItem?: CodeplaceItem) => void;
+  onOpenSso: () => void;
 }
 
 const CATEGORY_ORDER: CatalogCategoryFilter[] = [
@@ -72,6 +74,7 @@ export function CodeplaceDashboard({
   onInspectItem,
   onLaunchDemo,
   onOpenSubmitDrawer,
+  onOpenSso,
 }: CodeplaceDashboardProps) {
   const t = UI_COPY[lang];
   const [categoryFilter, setCategoryFilter] = useState<CatalogCategoryFilter>('all');
@@ -210,7 +213,7 @@ export function CodeplaceDashboard({
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {featuredDemos.map((demo) => {
             const bookmarked = isBookmarked(demo.id);
             const primaryStack = t.catalog.stacks[demo.stackTags[0]];
@@ -702,7 +705,14 @@ export function CodeplaceDashboard({
         )}
       </section>
 
-      {/* 4. Developer Submission Banner & Ecosystem Gateways */}
+      {/* 4. Public Developer Guide */}
+      <DeveloperGuideSection
+        lang={lang}
+        onOpenSubmitDrawer={() => onOpenSubmitDrawer()}
+        onOpenSso={onOpenSso}
+      />
+
+      {/* 5. Developer Submission Banner & Ecosystem Gateways */}
       <section className="pt-8 border-t border-slate-200 dark:border-[#232732] space-y-6">
         <div className="p-6 sm:p-7 rounded-xl bg-white dark:bg-[#13161C] border border-slate-200 dark:border-[#232732] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-2xl space-y-1.5">

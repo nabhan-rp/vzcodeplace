@@ -116,6 +116,13 @@ export function TopBar({
               {navCopy.liveDemos}
             </a>
 
+            <a
+              href="#developer-guide"
+              className="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-8 transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              {navCopy.guide}
+            </a>
+
             <button
               type="button"
               onClick={onOpenSubmitDrawer}
@@ -222,6 +229,15 @@ export function TopBar({
                     className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#181C26] transition-colors"
                   >
                     <span>{navCopy.liveDemos}</span>
+                    <ChevronRight className="w-4 h-4 opacity-60" />
+                  </a>
+
+                  <a
+                    href="#developer-guide"
+                    onClick={() => setDrawerOpen(false)}
+                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#181C26] transition-colors"
+                  >
+                    <span>{navCopy.guide}</span>
                     <ChevronRight className="w-4 h-4 opacity-60" />
                   </a>
 
