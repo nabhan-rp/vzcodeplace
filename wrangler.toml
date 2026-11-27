@@ -1,0 +1,57 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "vz-codeplace"
+main = "src/worker.ts"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = [
+  "/api/*",
+  "/",
+  "/robots.txt",
+  "/sitemap.xml"
+]
+
+[vars]
+CODEPLACE_DOMAIN = "codeplace.vz.gay"
+MAIN_PORTAL_DOMAIN = "vz.gay"
+APP_DOMAIN = "app.vz.gay"
+PLAY_DOMAIN = "play.vz.gay"
+AUTH0_DOMAIN = "accounts.vz.gay"
+ACCOUNT_DASHBOARD_URL = "https://myaccount.vz.gay"
+SPONSOR_DOMAIN = "jajanserver.com"
+
+# Workers Route (memanfaatkan wildcard DNS *.vz.gay AAAA 100:: Proxied agar tidak memakan kuota DNS)
+routes = [
+  { pattern = "codeplace.vz.gay/*", zone_name = "vz.gay" }
+]
+
+# Opsional: Hubungkan resource D1, KV, dan R2 khusus VZ Codeplace (terpisah dari portal utama vz.gay)
+# Buat resource baru via CLI:
+#   npx wrangler d1 create vz_codeplace_db
+#   npx wrangler kv namespace create CODEPLACE_KV
+#   npx wrangler r2 bucket create vz-codeplace-assets
+#
+ [[d1_databases]]
+ binding = "DB"
+ database_name = "vz_codeplace_db"
+ database_id = "d276bbf8-6fa6-48be-b954-b148d8cb775a"
+
+ [[kv_namespaces]]
+ binding = "CODEPLACE_KV"
+ id = "18e0301ba9994049b16e3b51f88053ea"
+
+ [[r2_buckets]]
+ binding = "CODEPLACE_ASSETS"
+ bucket_name = "vz-codeplace-assets"
+
+# Edge Secrets (tambahkan via `npx wrangler secret put <NAMA>` atau Cloudflare Dashboard -> Variables & Secrets):
+# - DISCORD_WEBHOOK_URL
+# - TELEGRAM_BOT_TOKEN
+# - TELEGRAM_CHAT_ID
+# - BREVO_API_KEY
+# - BREVO_FROM_EMAIL
+# - SUBMISSION_NOTIFY_EMAIL
+# - ADMIN_SUBMISSIONS_TOKEN
