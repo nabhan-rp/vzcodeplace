@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Auth0Provider, useAuth0, type AppState } from '@auth0/auth0-react';
+import { VzAuthProvider, useVzAuth } from './auth/VzAuthProvider';
 import { CodeplaceDashboard } from './components/CodeplaceDashboard';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
 import { Footer } from './components/Footer';
@@ -9,7 +9,7 @@ import { ServiceModal } from './components/ServiceModal';
 import { SsoModal } from './components/SsoModal';
 import { SubmissionDrawer } from './components/SubmissionDrawer';
 import { TopBar } from './components/TopBar';
-import { getAuth0Config, isSafeReturnPath, type Auth0PortalConfig } from './config/auth0';
+import { getVzAuthConfig, type VzAuthConfig } from './config/vzAuth';
 import { CODEPLACE_CATALOG, CODEPLACE_DOMAIN } from './data/codeplaceCatalog';
 import {
   SEO_HOME_META,
@@ -31,13 +31,13 @@ function resolveItemFromPathname(pathname: string): CodeplaceItem | null {
 }
 
 interface AppShellProps {
-  auth0Config: Auth0PortalConfig;
+  authConfig: VzAuthConfig;
 }
 
-function AppShell({ auth0Config }: AppShellProps) {
+function AppShell({ authConfig }: AppShellProps) {
   const { theme, setTheme } = useTheme();
   const { lang, setLang } = useLanguage();
-  const { isLoading: isAuthLoading, isAuthenticated, user, error: authError } = useAuth0();
+  const { isLoading: isAuthLoading, isAuthenticated, user, error: authError } = useVzAuth();
   const {
     bookmarkedIds,
     recentViewed,
@@ -163,8 +163,10 @@ function AppShell({ auth0Config }: AppShellProps) {
   const userDisplayName =
     user?.name ||
     user?.nickname ||
+    user?.primaryEmail ||
+    user?.vzMail ||
     user?.email ||
-    (lang === 'id' ? 'Akun Pengguna' : 'Account');
+    (lang === 'id' ? 'Akun VZ' : 'VZ Account');
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-slate-900 dark:bg-[#0B0D11] dark:text-slate-100">
@@ -176,6 +178,7 @@ function AppShell({ auth0Config }: AppShellProps) {
         isAuthLoading={isAuthLoading}
         isAuthenticated={isAuthenticated}
         userDisplayName={userDisplayName}
+        accountPortalUrl={authConfig.accountPortalUrl}
         onOpenSubmitDrawer={() => handleOpenSubmitDrawer()}
         onOpenSso={() => setSsoOpen(true)}
       />
@@ -250,8 +253,8 @@ function AppShell({ auth0Config }: AppShellProps) {
       <SsoModal
         isOpen={ssoOpen}
         lang={lang}
-        auth0Domain={auth0Config.domain}
-        accountPortalUrl={auth0Config.accountPortalUrl}
+        authDomain={authConfig.domain}
+        accountPortalUrl={authConfig.accountPortalUrl}
         onClose={() => setSsoOpen(false)}
       />
     </div>
@@ -259,27 +262,11 @@ function AppShell({ auth0Config }: AppShellProps) {
 }
 
 export default function App() {
-  const auth0Config = useMemo(() => getAuth0Config(), []);
-
-  const handleRedirectCallback = useCallback((appState?: AppState) => {
-    if (typeof window === 'undefined') return;
-    const targetPath = isSafeReturnPath(appState?.returnTo) ? appState.returnTo : '/';
-    window.history.replaceState({}, document.title, targetPath);
-  }, []);
+  const authConfig = useMemo(() => getVzAuthConfig(), []);
 
   return (
-    <Auth0Provider
-      domain={auth0Config.domain}
-      clientId={auth0Config.clientId}
-      authorizationParams={{
-        redirect_uri: auth0Config.redirectUri,
-        scope: 'openid profile email',
-      }}
-      useRefreshTokens={true}
-      cacheLocation="memory"
-      onRedirectCallback={handleRedirectCallback}
-    >
-      <AppShell auth0Config={auth0Config} />
-    </Auth0Provider>
+    <VzAuthProvider config={authConfig}>
+      <AppShell authConfig={authConfig} />
+    </VzAuthProvider>
   );
 }

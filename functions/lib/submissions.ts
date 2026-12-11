@@ -1,9 +1,13 @@
 import type { CloudflareEnv } from '../types';
+import { authenticateBearerRequest, timingSafeEqual } from './vzAuth';
 
 export interface SubmissionEnv extends Pick<
   CloudflareEnv,
   | 'DB'
   | 'CODEPLACE_KV'
+  | 'VZACCOUNTS'
+  | 'VZ_ACCOUNTS_ISSUER'
+  | 'VZ_CLIENT_ID'
   | 'DISCORD_WEBHOOK_URL'
   | 'TELEGRAM_BOT_TOKEN'
   | 'TELEGRAM_CHAT_ID'
@@ -48,18 +52,6 @@ function isValidHttpsUrl(url: string): boolean {
   } catch {
     return false;
   }
-}
-
-function timingSafeEqual(a: string, b: string): boolean {
-  const encoder = new TextEncoder();
-  const bufA = encoder.encode(a);
-  const bufB = encoder.encode(b);
-  const maxLen = Math.max(bufA.length, bufB.length);
-  let diff = bufA.length ^ bufB.length;
-  for (let i = 0; i < maxLen; i += 1) {
-    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
-  }
-  return diff === 0;
 }
 
 function escapeHtml(text: string): string {
@@ -278,6 +270,8 @@ export async function handleSubmissionsPost(
     return jsonResponse({ error: 'Invalid JSON payload' }, 400);
   }
 
+  const verifiedUser = await authenticateBearerRequest(request, env);
+
   const type = body.type === 'custom_request' ? 'custom_request' : 'submit_code';
   const projectTitle = typeof body.projectTitle === 'string' ? body.projectTitle.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
@@ -306,20 +300,33 @@ export async function handleSubmissionsPost(
   }
 
   const id = `sub_${crypto.randomUUID()}`;
+  const ownerSub = verifiedUser?.sub ?? null;
   let savedToD1 = false;
 
   if (env.DB) {
     try {
       const result = await env.DB.prepare(
         `INSERT INTO codeplace_submissions
-          (id, submission_type, project_title, contact_email, primary_stack, demo_or_repo_url, license_model, notes)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+          (id, submission_type, project_title, contact_email, owner_sub, status, primary_stack, demo_or_repo_url, license_model, notes)
+         VALUES (?, ?, ?, ?, ?, 'submitted', ?, ?, ?, ?)`
       )
-        .bind(id, type, projectTitle, email, stack, demoOrRepoUrl, licenseModel, notes)
+        .bind(id, type, projectTitle, email, ownerSub, stack, demoOrRepoUrl, licenseModel, notes)
         .run();
       savedToD1 = result.success !== false;
     } catch {
-      savedToD1 = false;
+      // Fallback for pre-migration table without owner_sub/status columns
+      try {
+        const result = await env.DB.prepare(
+          `INSERT INTO codeplace_submissions
+            (id, submission_type, project_title, contact_email, primary_stack, demo_or_repo_url, license_model, notes)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+          .bind(id, type, projectTitle, email, stack, demoOrRepoUrl, licenseModel, notes)
+          .run();
+        savedToD1 = result.success !== false;
+      } catch {
+        savedToD1 = false;
+      }
     }
   }
 
@@ -378,6 +385,77 @@ export async function handleSubmissionsPost(
   );
 }
 
+export async function handleMySubmissionsGet(
+  request: Request,
+  env: SubmissionEnv
+): Promise<Response> {
+  const identity = await authenticateBearerRequest(request, env);
+  if (!identity) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ submissions: [] }, 200);
+  }
+
+  const emails = Array.from(
+    new Set([identity.primaryEmail, identity.vzMail].filter((v): v is string => Boolean(v)))
+  );
+  const subs = Array.from(
+    new Set([identity.sub, identity.legacySub].filter((v): v is string => Boolean(v)))
+  );
+
+  if (emails.length === 0 && subs.length === 0) {
+    return jsonResponse({ submissions: [] }, 200);
+  }
+
+  try {
+    const predicates: string[] = [];
+    const params: string[] = [];
+
+    if (emails.length > 0) {
+      predicates.push(`lower(contact_email) IN (${emails.map(() => '?').join(', ')})`);
+      params.push(...emails);
+    }
+    if (subs.length > 0) {
+      predicates.push(`owner_sub IN (${subs.map(() => '?').join(', ')})`);
+      params.push(...subs);
+    }
+
+    const { results } = await env.DB.prepare(
+      `SELECT id, submission_type, project_title, contact_email, status, primary_stack, demo_or_repo_url, license_model, created_at
+       FROM codeplace_submissions
+       WHERE ${predicates.join(' OR ')}
+       ORDER BY created_at DESC
+       LIMIT 50`
+    )
+      .bind(...params)
+      .all();
+
+    return jsonResponse({ submissions: results }, 200);
+  } catch {
+    if (emails.length === 0) {
+      return jsonResponse({ submissions: [] }, 200);
+    }
+    try {
+      const placeholders = emails.map(() => '?').join(', ');
+      const { results } = await env.DB.prepare(
+        `SELECT id, submission_type, project_title, contact_email, primary_stack, demo_or_repo_url, license_model, created_at
+         FROM codeplace_submissions
+         WHERE lower(contact_email) IN (${placeholders})
+         ORDER BY created_at DESC
+         LIMIT 50`
+      )
+        .bind(...emails)
+        .all();
+
+      return jsonResponse({ submissions: results }, 200);
+    } catch {
+      return jsonResponse({ error: 'Failed to read submissions' }, 500);
+    }
+  }
+}
+
 export async function handleSubmissionsGet(
   request: Request,
   env: SubmissionEnv
@@ -404,7 +482,7 @@ export async function handleSubmissionsGet(
 
   try {
     const { results } = await env.DB.prepare(
-      `SELECT id, submission_type, project_title, contact_email, primary_stack, demo_or_repo_url, license_model, notes, created_at
+      `SELECT id, submission_type, project_title, contact_email, owner_sub, status, primary_stack, demo_or_repo_url, license_model, notes, created_at
        FROM codeplace_submissions
        ORDER BY created_at DESC
        LIMIT 100`
@@ -412,6 +490,17 @@ export async function handleSubmissionsGet(
 
     return jsonResponse({ submissions: results, d1Connected: true }, 200);
   } catch {
-    return jsonResponse({ error: 'Failed to read D1 submissions' }, 500);
+    try {
+      const { results } = await env.DB.prepare(
+        `SELECT id, submission_type, project_title, contact_email, primary_stack, demo_or_repo_url, license_model, notes, created_at
+         FROM codeplace_submissions
+         ORDER BY created_at DESC
+         LIMIT 100`
+      ).all();
+
+      return jsonResponse({ submissions: results, d1Connected: true }, 200);
+    } catch {
+      return jsonResponse({ error: 'Failed to read D1 submissions' }, 500);
+    }
   }
 }

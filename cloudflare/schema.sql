@@ -35,12 +35,20 @@ CREATE TABLE IF NOT EXISTS codeplace_submissions (
   submission_type TEXT NOT NULL CHECK (submission_type IN ('submit_code', 'custom_request')),
   project_title TEXT NOT NULL,
   contact_email TEXT NOT NULL,
+  owner_sub TEXT DEFAULT NULL,
+  status TEXT NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted', 'in_review', 'published', 'archived')),
   primary_stack TEXT NOT NULL,
   demo_or_repo_url TEXT DEFAULT '',
   license_model TEXT NOT NULL,
   notes TEXT NOT NULL,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS idx_codeplace_submissions_email
+  ON codeplace_submissions(lower(contact_email));
+
+CREATE INDEX IF NOT EXISTS idx_codeplace_submissions_owner_sub
+  ON codeplace_submissions(owner_sub);
 
 INSERT OR REPLACE INTO redirect_rules (id, source_host, target_url, status_code, service_id) VALUES
   ('redir-code-omnipostai', 'omnipostai.code.vz.gay', 'https://omnipostai.code.vz.gay/', 301, 'omnipostai'),

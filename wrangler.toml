@@ -1,5 +1,5 @@
 #:schema node_modules/wrangler/config-schema.json
-name = "vz-codeplace"
+name = "vzcodeplace"
 main = "src/worker.ts"
 compatibility_date = "2025-01-01"
 
@@ -9,6 +9,7 @@ binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = [
   "/api/*",
+  "/internal/*",
   "/",
   "/code/*",
   "/robots.txt",
@@ -20,7 +21,8 @@ CODEPLACE_DOMAIN = "codeplace.vz.gay"
 MAIN_PORTAL_DOMAIN = "vz.gay"
 APP_DOMAIN = "app.vz.gay"
 PLAY_DOMAIN = "play.vz.gay"
-AUTH0_DOMAIN = "accounts.vz.gay"
+VZ_ACCOUNTS_ISSUER = "https://accounts.vz.gay"
+VZ_CLIENT_ID = "codeplace"
 ACCOUNT_DASHBOARD_URL = "https://myaccount.vz.gay"
 SPONSOR_DOMAIN = "jajanserver.com"
 
@@ -29,12 +31,12 @@ routes = [
   { pattern = "codeplace.vz.gay/*", zone_name = "vz.gay" }
 ]
 
-# Opsional: Hubungkan resource D1, KV, dan R2 khusus VZ Codeplace (terpisah dari portal utama vz.gay)
-# Buat resource baru via CLI:
-#   npx wrangler d1 create vz_codeplace_db
-#   npx wrangler kv namespace create CODEPLACE_KV
-#   npx wrangler r2 bucket create vz-codeplace-assets
-#
+# Opsional Service Binding ke Worker vzaccounts (aktifkan setelah Worker vzaccounts dideploy):
+# [[services]]
+# binding = "VZACCOUNTS"
+# service = "vzaccounts"
+
+# Resource D1, KV, dan R2 khusus VZ Codeplace (terpisah dari portal utama vz.gay)
  [[d1_databases]]
  binding = "DB"
  database_name = "vz_codeplace_db"
@@ -56,3 +58,4 @@ routes = [
 # - BREVO_FROM_EMAIL
 # - SUBMISSION_NOTIFY_EMAIL
 # - ADMIN_SUBMISSIONS_TOKEN
+# - INTERNAL_RPC_SECRET

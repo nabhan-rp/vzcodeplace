@@ -11,6 +11,7 @@ import {
   Moon,
   ShieldCheck,
   Sun,
+  UserCircle,
   X,
 } from 'lucide-react';
 import {
@@ -31,6 +32,7 @@ interface TopBarProps {
   isAuthLoading: boolean;
   isAuthenticated: boolean;
   userDisplayName: string;
+  accountPortalUrl: string;
   onOpenSubmitDrawer: () => void;
   onOpenSso: () => void;
 }
@@ -43,6 +45,7 @@ export function TopBar({
   isAuthLoading,
   isAuthenticated,
   userDisplayName,
+  accountPortalUrl,
   onOpenSubmitDrawer,
   onOpenSso,
 }: TopBarProps) {
@@ -97,7 +100,7 @@ export function TopBar({
             {CODEPLACE_DOMAIN}
           </a>
 
-          {/* Zone 2: 4 concise single-line text navigation links */}
+          {/* Zone 2: Concise single-line text navigation links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
@@ -141,15 +144,52 @@ export function TopBar({
             </a>
           </nav>
 
-          {/* Zone 3: 1 Primary CTA + Mobile Hamburger */}
+          {/* Zone 3: Profile link (myaccount.vz.gay) + Primary Auth CTA + Mobile Hamburger */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenSso}
-              className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 max-w-[160px] sm:max-w-[200px] truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0D11] cursor-pointer"
-            >
-              {authButtonLabel}
-            </button>
+            {isAuthenticated ? (
+              <>
+                <a
+                  href={accountPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="myaccount.vz.gay"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 max-w-[160px] sm:max-w-[200px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0D11]"
+                >
+                  <UserCircle className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{userDisplayName}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenSso}
+                  aria-label={navCopy.profileMenu}
+                  title={navCopy.profileMenu}
+                  className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-[#252A36] bg-white dark:bg-[#141821] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer shrink-0"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                </button>
+              </>
+            ) : (
+              <>
+                <a
+                  href={accountPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={navCopy.profileLink}
+                  title="myaccount.vz.gay"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#252A36] bg-white hover:bg-slate-100 dark:bg-[#141821] dark:hover:bg-[#1D222F] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  <UserCircle className="w-4 h-4 shrink-0" />
+                  <span>{navCopy.profileLink}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenSso}
+                  className="px-4 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 max-w-[160px] sm:max-w-[200px] truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0D11] cursor-pointer"
+                >
+                  {authButtonLabel}
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -385,7 +425,18 @@ export function TopBar({
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-[#232732]">
+            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-[#232732] space-y-2.5">
+              <a
+                href={accountPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setDrawerOpen(false)}
+                className="w-full py-2.5 px-4 inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 hover:bg-slate-200 dark:bg-[#1E232F] dark:hover:bg-[#272D3C] rounded-xl transition-colors"
+              >
+                <UserCircle className="w-4 h-4 shrink-0" />
+                <span>{t.ssoModal.openDashboard}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              </a>
               <button
                 type="button"
                 onClick={() => {

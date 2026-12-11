@@ -26,41 +26,29 @@ cp .env.example .env
 npm run dev -- --port 3000 --strictPort
 npm run build`;
 
-const SSO_SNIPPET = `import { Auth0Provider, useAuth0 } from '@auth0/auth0-react';
+const SSO_SNIPPET = `const ISSUER = import.meta.env.VITE_VZ_ACCOUNTS_ORIGIN || 'https://accounts.vz.gay';
+const CLIENT_ID = import.meta.env.VITE_VZ_CLIENT_ID || 'codeplace';
 
-export function AppRoot({ children }: { children: React.ReactNode }) {
-  return (
-    <Auth0Provider
-      domain={import.meta.env.VITE_AUTH0_DOMAIN || 'accounts.vz.gay'}
-      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
-      authorizationParams={{
-        redirect_uri: window.location.origin,
-        scope: 'openid profile email',
-      }}
-      useRefreshTokens={true}
-      cacheLocation="memory"
-      onRedirectCallback={(appState) => {
-        const next = typeof appState?.returnTo === 'string' && appState.returnTo.startsWith('/')
-          ? appState.returnTo
-          : '/';
-        window.history.replaceState({}, document.title, next);
-      }}
-    >
-      {children}
-    </Auth0Provider>
-  );
-}
+export async function startVzLogin() {
+  const res = await fetch(\`\${ISSUER}/.well-known/openid-configuration\`);
+  const oidc = await res.json();
 
-export function SsoControls() {
-  const { isAuthenticated, user, loginWithRedirect, logout } = useAuth0();
-  if (!isAuthenticated) {
-    return <button onClick={() => loginWithRedirect()}>Masuk SSO</button>;
-  }
-  return (
-    <button onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}>
-      Keluar ({user?.email})
-    </button>
-  );
+  // Generate high-entropy code_verifier & SHA-256 code_challenge (S256)
+  const verifierBytes = crypto.getRandomValues(new Uint8Array(64));
+  const codeVerifier = btoa(String.fromCharCode(...verifierBytes))
+    .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+  const codeChallenge = btoa(String.fromCharCode(...new Uint8Array(digest)))
+    .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');
+
+  const url = new URL(oidc.authorization_endpoint);
+  url.searchParams.set('response_type', 'code');
+  url.searchParams.set('client_id', CLIENT_ID);
+  url.searchParams.set('redirect_uri', window.location.origin);
+  url.searchParams.set('scope', 'openid profile email');
+  url.searchParams.set('code_challenge', codeChallenge);
+  url.searchParams.set('code_challenge_method', 'S256');
+  window.location.assign(url.toString());
 }`;
 
 export function DeveloperGuideSection({

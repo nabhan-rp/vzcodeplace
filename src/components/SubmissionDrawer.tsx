@@ -7,6 +7,7 @@ import {
   Send,
   X,
 } from 'lucide-react';
+import { useVzAuth } from '../auth/VzAuthProvider';
 import { SUPPORT_EMAIL, SUPPORT_PORTAL_URL } from '../data/codeplaceCatalog';
 import { UI_COPY, type Language } from '../data/i18n';
 import type { CodeplaceItem, CodeplaceStack } from '../data/services';
@@ -36,6 +37,7 @@ export function SubmissionDrawer({
 }: SubmissionDrawerProps) {
   const t = UI_COPY[lang];
   const copy = t.submissionDrawer;
+  const { user, getAccessToken } = useVzAuth();
 
   const [mode, setMode] = useState<SubmissionType>('submit_code');
   const [projectTitle, setProjectTitle] = useState('');
@@ -54,6 +56,22 @@ export function SubmissionDrawer({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     if (prefillItem) {
       setMode('custom_request');
       setProjectTitle(prefillItem.name[lang]);
@@ -69,19 +87,15 @@ export function SubmissionDrawer({
       setErrorMsg(null);
     }
     setSubmittedSuccess(false);
+  }, [isOpen, prefillItem, lang]);
 
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', handleKey);
-    };
-  }, [isOpen, prefillItem, lang, onClose]);
+  useEffect(() => {
+    if (!isOpen || !user) return;
+    const accountEmail = user.primaryEmail || user.vzMail || user.email || '';
+    if (accountEmail) {
+      setEmail((prev) => prev || accountEmail);
+    }
+  }, [isOpen, user]);
 
   const mailtoHref = useMemo(() => {
     const subjectTitle = projectTitle.trim() || 'VZ Codeplace Submission';
@@ -145,9 +159,16 @@ export function SubmissionDrawer({
     };
 
     try {
+      const token = await getAccessToken();
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
       const response = await fetch('/api/submissions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(payload),
       });
       if (!response.ok && response.status >= 400 && response.status < 500) {

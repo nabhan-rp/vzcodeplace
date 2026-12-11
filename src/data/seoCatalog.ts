@@ -59,7 +59,7 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '1.4.0',
     status: 'live',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Web, Cloudflare Edge, Node.js',
+    operatingSystem: 'Web, Edge Serverless, Node.js',
     priceIdr: '249000',
     title: {
       id: 'OmniPost AI — Kode Sumber Demo AI | VZ Codeplace',
@@ -78,7 +78,7 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '2.1.0',
     status: 'live',
     applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Web, Cloudflare Pages, R2',
+    operatingSystem: 'Web, Edge Static Hosting, S3 Storage',
     priceIdr: '249000',
     title: {
       id: 'LensaStudio — Skrip Galeri Web | VZ Codeplace',
@@ -116,7 +116,7 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '1.3.0',
     status: 'live',
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Web, Cloudflare Workers, Pages',
+    operatingSystem: 'Web, Edge Serverless, Static API',
     priceIdr: '249000',
     title: {
       id: 'WiyataxLMS — Kode Sumber Web LMS | VZ Codeplace',
@@ -135,15 +135,15 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '0.9.2',
     status: 'development',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cloudflare Workers, D1, KV',
+    operatingSystem: 'Edge Serverless, SQL Database',
     priceIdr: '249000',
     title: {
       id: 'VZ Edge SaaS Starter — Boilerplate | VZ Codeplace',
       en: 'VZ Edge SaaS Starter — Edge Kit | VZ Codeplace',
     },
     description: {
-      id: 'Boilerplate SaaS Cloudflare Edge dengan integrasi Auth0 SSO accounts.vz.gay, database D1, tema Terang/Gelap, serta dukungan dwibahasa ID dan EN.',
-      en: 'Multi-tenant Cloudflare Edge SaaS starter featuring Auth0 SSO accounts.vz.gay, D1 database bindings, Light/Dark themes, and ID/EN localization.',
+      id: 'Boilerplate SaaS Edge modern dengan integrasi Akun VZ OIDC (accounts.vz.gay), basis data SQL, tema Terang/Gelap, serta dukungan dwibahasa ID dan EN.',
+      en: 'Multi-tenant Edge SaaS starter featuring VZ Account OIDC (accounts.vz.gay), serverless SQL storage, Light/Dark themes, and ID/EN localization.',
     },
   },
   {
@@ -154,7 +154,7 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '0.8.5',
     status: 'development',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Next.js, Cloudflare Pages, Edge',
+    operatingSystem: 'Next.js, Edge Hosting',
     priceIdr: '249000',
     title: {
       id: 'Go-Blog Editorial Kit — Template | VZ Codeplace',
@@ -173,15 +173,15 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '0.9.0',
     status: 'development',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cloudflare Workers, KV, D1',
+    operatingSystem: 'Edge Serverless, Key-Value Store',
     priceIdr: '249000',
     title: {
       id: 'VZ LinkHub Bio Script — Shortlink | VZ Codeplace',
       en: 'VZ LinkHub Bio Script — Edge Links | VZ Codeplace',
     },
     description: {
-      id: 'Skrip pemendek tautan dan halaman link-in-bio berlatensi rendah di *.code.vz.gay dengan Cloudflare KV, generator QR SVG/PNG, serta ekspor analitik.',
-      en: 'Low-latency URL shortener and link-in-bio script for *.code.vz.gay powered by Cloudflare KV, built-in SVG/PNG QR codes, and CSV analytics export.',
+      id: 'Skrip pemendek tautan dan halaman link-in-bio berlatensi rendah di *.code.vz.gay dengan penyimpanan key-value, generator QR SVG/PNG, serta ekspor analitik.',
+      en: 'Low-latency URL shortener and link-in-bio script for *.code.vz.gay powered by edge key-value storage, SVG/PNG QR codes, and CSV analytics export.',
     },
   },
   {
@@ -192,7 +192,7 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
     version: '0.2.0',
     status: 'coming_soon',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Browser OPFS, IndexedDB, Cloudflare Workers',
+    operatingSystem: 'Browser OPFS, IndexedDB, Edge Serverless',
     priceIdr: '249000',
     title: {
       id: 'NurDB Vault Starter — Skema Lokal | VZ Codeplace',
@@ -205,21 +205,21 @@ export const SEO_CATALOG_ITEMS: SeoCatalogItemMeta[] = [
   },
   {
     slug: 'r2-encrypted-vault',
-    name: 'R2 Encrypted Media Vault',
+    name: 'S3 & Edge Encrypted Media Vault',
     primaryDomain: 'vault-kit.code.vz.gay',
     launchUrl: 'https://codeplace.vz.gay/code/r2-encrypted-vault',
     version: '0.3.0',
     status: 'coming_soon',
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cloudflare Workers, R2, PHP',
+    operatingSystem: 'Edge Serverless, S3 Storage, PHP',
     priceIdr: '249000',
     title: {
-      id: 'R2 Encrypted Vault — Skrip .enc | VZ Codeplace',
-      en: 'R2 Encrypted Vault — .enc Script | VZ Codeplace',
+      id: 'Encrypted Media Vault — Skrip .enc | VZ Codeplace',
+      en: 'Encrypted Media Vault — .enc Script | VZ Codeplace',
     },
     description: {
-      id: 'Skrip brankas berkas terenkripsi WebCrypto AES-GCM (.enc) ke Cloudflare R2/S3 di vault-kit.code.vz.gay selaras standar MyVault myvault.app.vz.gay.',
-      en: 'Self-hosted WebCrypto AES-GCM (.enc) encrypted file vault script for Cloudflare R2/S3 at vault-kit.code.vz.gay compatible with myvault.app.vz.gay.',
+      id: 'Skrip brankas berkas terenkripsi WebCrypto AES-GCM (.enc) ke penyimpanan objek S3 di vault-kit.code.vz.gay selaras standar MyVault myvault.app.vz.gay.',
+      en: 'Self-hosted WebCrypto AES-GCM (.enc) encrypted file vault script for S3 object storage at vault-kit.code.vz.gay compatible with myvault.app.vz.gay.',
     },
   },
 ];
@@ -247,12 +247,12 @@ export const SEO_FAQ_ENTRIES: SeoFaqEntry[] = [
   },
   {
     question: {
-      id: 'Apakah template VZ Codeplace mendukung Auth0 SSO (accounts.vz.gay)?',
-      en: 'Do VZ Codeplace templates support Auth0 SSO (accounts.vz.gay)?',
+      id: 'Apakah template VZ Codeplace mendukung integrasi Akun VZ (accounts.vz.gay)?',
+      en: 'Do VZ Codeplace templates support VZ Account OIDC (accounts.vz.gay)?',
     },
     answer: {
-      id: 'Ya. Template SPA di VZ Codeplace memakai SDK resmi @auth0/auth0-react dengan PKCE, Refresh Token Rotation (useRefreshTokens aktif), cache memori, serta validasi appState.returnTo agar sesi tiap portal tetap terisolasi.',
-      en: 'Yes. VZ Codeplace SPA templates use the official @auth0/auth0-react SDK with PKCE, Refresh Token Rotation, in-memory token caching, and strict appState.returnTo validation for isolated portal sessions.',
+      id: 'Ya. Template SPA di VZ Codeplace menggunakan standar OIDC Authorization Code dengan PKCE (S256) langsung ke accounts.vz.gay, menyimpan token sesi hanya di memori browser, serta terhubung dengan portal profil myaccount.vz.gay.',
+      en: 'Yes. VZ Codeplace SPA templates use standard OIDC Authorization Code + PKCE (S256) directly with accounts.vz.gay, keep session tokens strictly in browser memory, and connect cleanly with myaccount.vz.gay.',
     },
   },
   {

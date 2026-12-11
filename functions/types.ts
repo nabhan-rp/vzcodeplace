@@ -24,15 +24,21 @@ export interface R2Bucket {
   get(key: string): Promise<R2ObjectBody | null>;
 }
 
+export interface ServiceBindingFetcher {
+  fetch(input: Request | string, init?: RequestInit): Promise<Response>;
+}
+
 export interface CloudflareEnv {
   DB?: D1Database;
   CODEPLACE_KV?: KVNamespace;
   CODEPLACE_ASSETS?: R2Bucket;
+  VZACCOUNTS?: ServiceBindingFetcher;
   CODEPLACE_DOMAIN?: string;
   MAIN_PORTAL_DOMAIN?: string;
   APP_DOMAIN?: string;
   PLAY_DOMAIN?: string;
-  AUTH0_DOMAIN?: string;
+  VZ_ACCOUNTS_ISSUER?: string;
+  VZ_CLIENT_ID?: string;
   ACCOUNT_DASHBOARD_URL?: string;
   SPONSOR_DOMAIN?: string;
   DISCORD_WEBHOOK_URL?: string;
@@ -42,6 +48,7 @@ export interface CloudflareEnv {
   BREVO_FROM_EMAIL?: string;
   SUBMISSION_NOTIFY_EMAIL?: string;
   ADMIN_SUBMISSIONS_TOKEN?: string;
+  INTERNAL_RPC_SECRET?: string;
 }
 
 export interface PagesContext {

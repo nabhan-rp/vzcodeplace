@@ -32,11 +32,14 @@ Inisialisasi skema D1 (lokal maupun produksi):
 # Jalankan migrasi tabel ke D1 produksi
 npx wrangler d1 execute vz_codeplace_db --remote --file=./cloudflare/schema.sql
 
+# Untuk database lama yang sudah berjalan, tambahkan kolom owner_sub & status:
+npx wrangler d1 execute vz_codeplace_db --remote --file=./cloudflare/migration_vzaccounts.sql
+
 # Verifikasi tabel tersedia
 npx wrangler d1 execute vz_codeplace_db --remote --command="SELECT name FROM sqlite_master WHERE type='table';"
 ```
 
-## 3. Edge Secrets (Brevo, Webhook & Admin Token)
+## 3. Edge Secrets (Brevo, Webhook, Admin & Internal RPC)
 
 Pasang secret hanya di sisi server Worker (jangan pernah menaruh secret di `.env` dengan awalan `VITE_`):
 
@@ -45,6 +48,7 @@ npx wrangler secret put BREVO_API_KEY
 npx wrangler secret put BREVO_FROM_EMAIL
 npx wrangler secret put SUBMISSION_NOTIFY_EMAIL
 npx wrangler secret put ADMIN_SUBMISSIONS_TOKEN
+npx wrangler secret put INTERNAL_RPC_SECRET
 
 # Opsional notifikasi webhook:
 npx wrangler secret put DISCORD_WEBHOOK_URL

@@ -72,7 +72,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       id: 'Berjalan aktif di omnipostai.code.vz.gay dengan pipeline prompt modular, pratinjau format multi-platform, dan ekspor draf JSON/Markdown.',
       en: 'Live at omnipostai.code.vz.gay with a modular prompt pipeline, multi-platform format preview, and clean JSON/Markdown draft export.',
     },
-    deploymentTargets: ['Cloudflare Pages', 'Cloudflare Workers', 'Vercel / Node 20'],
+    deploymentTargets: ['Edge Hosting', 'Serverless API', 'Vercel / Node 20'],
     clientDomainPatterns: ['omnipostai.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
@@ -125,7 +125,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       id: 'Aktif di lensastudio.code.vz.gay dengan kompresi gambar WebP/AVIF adaptif dan penyajian aset edge berlatensi rendah.',
       en: 'Live at lensastudio.code.vz.gay featuring adaptive WebP/AVIF image delivery and low-latency edge asset caching.',
     },
-    deploymentTargets: ['Cloudflare Pages', 'Cloudflare R2', 'Static / Edge CDN'],
+    deploymentTargets: ['Edge Static Hosting', 'S3 Object Storage', 'Static / CDN'],
     clientDomainPatterns: ['lensastudio.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
@@ -146,10 +146,10 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
     licenseTiers: STANDARD_LICENSE_TIERS,
     readme: {
       overview: {
-        id: 'LensaStudio memisahkan lapisan penyajian galeri statis dari penyimpanan objek R2 sehingga koleksi ribuan foto tetap responsif.',
-        en: 'LensaStudio decouples the static gallery presentation layer from R2 object storage so large photo sets stay fast.',
+        id: 'LensaStudio memisahkan lapisan penyajian galeri statis dari penyimpanan objek S3-kompatibel sehingga koleksi ribuan foto tetap responsif.',
+        en: 'LensaStudio decouples the static gallery presentation layer from S3-compatible object storage so large photo sets stay fast.',
       },
-      requirements: ['Node.js >= 20', 'S3 / R2 Object Storage Bucket (opsional)'],
+      requirements: ['Node.js >= 20', 'S3-Compatible Object Storage Bucket (opsional)'],
       envTemplate: `VITE_SITE_DOMAIN="https://your-gallery-domain.example"\nMEDIA_PUBLIC_BASE_URL="https://cdn.example.com"`,
       quickstartCommands: `npm install\ncp .env.example .env\nnpm run dev -- --port 3000 --strictPort\nnpm run build`,
     },
@@ -267,7 +267,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       id: 'Berjalan aktif di wiyataxlms.orgz.top sementara wiyataxlms.code.vz.gay dialihkan (301 redirect) ke domain utama tersebut. Mendukung pemisahan peran pengajar/peserta dan ekspor rekap nilai CSV/XLSX.',
       en: 'Live at wiyataxlms.orgz.top with wiyataxlms.code.vz.gay configured as a 301 redirect alias. Supports instructor/student role separation and CSV/XLSX gradebook exports.',
     },
-    deploymentTargets: ['Cloudflare Workers / Pages', 'Static + Edge API', 'Custom Domain (*.orgz.top)'],
+    deploymentTargets: ['Edge Hosting', 'Static + Edge API', 'Custom Domain (*.orgz.top)'],
     clientDomainPatterns: ['wiyataxlms.orgz.top', 'wiyataxlms.code.vz.gay'],
     highlights: [
       {
@@ -291,8 +291,8 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'WiyataxLMS dirancang ringan dan responsif untuk lembaga pelatihan, sekolah, maupun akademi daring yang membutuhkan portal pembelajaran mandiri tanpa beban infrastruktur kompleks.',
         en: 'WiyataxLMS is built lightweight and responsive for training centers, schools, and online academies needing a self-hosted learning portal without heavy infrastructure.',
       },
-      requirements: ['Node.js >= 20', 'Edge / Static Hosting', 'SSO / Auth Provider (opsional)'],
-      envTemplate: `VITE_APP_TITLE="WiyataxLMS"\nVITE_CANONICAL_ORIGIN="https://wiyataxlms.orgz.top"\nVITE_AUTH0_DOMAIN="accounts.vz.gay"`,
+      requirements: ['Node.js >= 20', 'Edge / Static Hosting', 'Akun VZ / OIDC Provider (opsional)'],
+      envTemplate: `VITE_APP_TITLE="WiyataxLMS"\nVITE_CANONICAL_ORIGIN="https://wiyataxlms.orgz.top"\nVITE_VZ_ACCOUNTS_ORIGIN="https://accounts.vz.gay"`,
       quickstartCommands: `npm install\ncp .env.example .env\nnpm run dev -- --port 3000 --strictPort\nnpm run build`,
     },
   },
@@ -311,25 +311,25 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
     sponsor: 'jajanserver.com',
     name: { id: 'VZ Edge SaaS Starter', en: 'VZ Edge SaaS Starter' },
     shortType: {
-      id: 'Boilerplate SaaS Edge (Auth0 SSO + D1 + KV)',
-      en: 'Edge SaaS Boilerplate (Auth0 SSO + D1 + KV)',
+      id: 'Boilerplate SaaS Edge (Akun VZ OIDC + SQL)',
+      en: 'Edge SaaS Boilerplate (VZ Account OIDC + SQL)',
     },
     description: {
-      id: 'Kerangka aplikasi SaaS multi-tenant siap produksi di atas Cloudflare Workers/Pages dengan integrasi Auth0 SSO (accounts.vz.gay), database D1, tema Terang/Gelap, dan lokalisasi ID/EN.',
-      en: 'Production-oriented multi-tenant SaaS starter built on Cloudflare Workers/Pages with Auth0 SSO (accounts.vz.gay), D1 database bindings, Light/Dark theming, and ID/EN i18n.',
+      id: 'Kerangka aplikasi SaaS multi-tenant siap produksi pada runtime edge modern dengan integrasi Akun VZ (accounts.vz.gay), basis data SQL serverless, tema Terang/Gelap, dan lokalisasi ID/EN.',
+      en: 'Production-oriented multi-tenant SaaS starter built for modern edge runtimes with VZ Account OIDC (accounts.vz.gay), serverless SQL storage, Light/Dark theming, and ID/EN i18n.',
     },
     architectureNotes: {
-      id: 'Sedang disempurnakan di *.code.vz.gay dengan pemisahan rute API edge, guard origin proxy, dan skrip migrasi D1 idempoten.',
-      en: 'Under active development under *.code.vz.gay featuring isolated edge API routes, proxy origin guards, and idempotent D1 migrations.',
+      id: 'Sedang disempurnakan di *.code.vz.gay dengan pemisahan rute API edge, guard origin proxy, dan skrip migrasi basis data idempoten.',
+      en: 'Under active development under *.code.vz.gay featuring isolated edge API routes, proxy origin guards, and idempotent database migrations.',
     },
-    deploymentTargets: ['Cloudflare Workers', 'Cloudflare Pages', 'Cloudflare D1 + KV'],
+    deploymentTargets: ['Edge Serverless', 'Static + API Hosting', 'Serverless SQL'],
     clientDomainPatterns: ['saas-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
-        label: { id: 'Autentikasi Terisolasi', en: 'Isolated SSO Session' },
+        label: { id: 'Autentikasi Terisolasi', en: 'Isolated OIDC Session' },
         value: {
-          id: 'Konfigurasi Auth0 PKCE siap pakai untuk domain kustom dan portal akun myaccount.vz.gay.',
-          en: 'Pre-wired Auth0 PKCE flow tailored for custom subdomains and myaccount.vz.gay.',
+          id: 'Konfigurasi OIDC PKCE (S256) Akun VZ siap pakai untuk domain kustom dan portal akun myaccount.vz.gay.',
+          en: 'Pre-wired VZ Account OIDC PKCE (S256) flow tailored for custom subdomains and myaccount.vz.gay.',
         },
       },
       {
@@ -343,12 +343,12 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
     licenseTiers: STANDARD_LICENSE_TIERS,
     readme: {
       overview: {
-        id: 'Template dasar untuk meluncurkan proyek SaaS multi-tenant lengkap dengan autentikasi SSO, manajemen tema Terang/Gelap, serta struktur lokalisasi ID/EN.',
-        en: 'Core starter for launching multi-tenant SaaS products complete with SSO authentication, Light/Dark theming, and ID/EN localization out of the box.',
+        id: 'Template dasar untuk meluncurkan proyek SaaS multi-tenant lengkap dengan autentikasi OIDC Akun VZ, manajemen tema Terang/Gelap, serta struktur lokalisasi ID/EN.',
+        en: 'Core starter for launching multi-tenant SaaS products complete with VZ Account OIDC authentication, Light/Dark theming, and ID/EN localization out of the box.',
       },
-      requirements: ['Node.js >= 20', 'Wrangler CLI >= 3.80', 'Auth0 SPA Client ID'],
-      envTemplate: `VITE_AUTH0_DOMAIN="accounts.vz.gay"\nVITE_AUTH0_CLIENT_ID="your-spa-client-id"\nVITE_ACCOUNT_PORTAL_URL="https://myaccount.vz.gay"`,
-      quickstartCommands: `npm install\ncp .env.example .env\nnpx wrangler d1 execute your-app-db --local --file=./schema.sql\nnpm run dev -- --port 3000 --strictPort`,
+      requirements: ['Node.js >= 20', 'Edge Hosting CLI', 'Client ID Akun VZ (accounts.vz.gay)'],
+      envTemplate: `VITE_VZ_ACCOUNTS_ORIGIN="https://accounts.vz.gay"\nVITE_VZ_CLIENT_ID="your-client-id"\nVITE_ACCOUNT_PORTAL_URL="https://myaccount.vz.gay"`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpm run db:migrate\nnpm run dev -- --port 3000 --strictPort`,
     },
   },
   {
@@ -374,7 +374,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       id: 'Mendukung penyimpanan artikel Markdown/MDX, optimasi baca tipografi editorial, serta ekspor arsip artikel ke format PDF dan Markdown bundel.',
       en: 'Supports Markdown/MDX article storage, editorial typography, and clean article bundle export to PDF and Markdown.',
     },
-    deploymentTargets: ['Cloudflare Pages', 'Vercel', 'Node.js Edge'],
+    deploymentTargets: ['Edge Hosting', 'Vercel', 'Node.js Edge'],
     clientDomainPatterns: ['blog-kit.code.vz.gay', '*.kaca.blog', '*.code.vz.gay'],
     highlights: [
       {
@@ -398,9 +398,9 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'Go-Blog Editorial Kit mempermudah peluncuran publikasi independen atau blog multi-penulis dengan latensi TTFB rendah.',
         en: 'Go-Blog Editorial Kit makes launching independent publications or multi-author blogs fast with sub-50ms edge TTFB.',
       },
-      requirements: ['Node.js >= 20', 'Cloudflare KV Namespace (redirect & host map)'],
+      requirements: ['Node.js >= 20', 'Edge Key-Value Store (redirect & host map)'],
       envTemplate: `PRIMARY_BLOG_HOST="kaca.blog"\nCANONICAL_ORIGIN="https://blog-kit.code.vz.gay"`,
-      quickstartCommands: `npm install\nnpm run build\nnpx wrangler pages deploy dist`,
+      quickstartCommands: `npm install\nnpm run build\nnpm run deploy`,
     },
   },
   {
@@ -419,21 +419,21 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       en: 'Edge Shortlink & Link-in-Bio Script',
     },
     description: {
-      id: 'Skrip tautan pendek berlatensi rendah dan halaman profil link-in-bio yang memanfaatkan Cloudflare KV untuk redirect 301/302 instan di bawah domain kustom (*.orgz.top, *.kopi.pw).',
-      en: 'Low-latency URL shortener and link-in-bio profile engine powered by Cloudflare KV for instant 301/302 redirects on custom domains (*.orgz.top, *.kopi.pw).',
+      id: 'Skrip tautan pendek berlatensi rendah dan halaman profil link-in-bio yang memanfaatkan penyimpanan edge key-value untuk redirect 301/302 instan di bawah domain kustom (*.orgz.top, *.kopi.pw).',
+      en: 'Low-latency URL shortener and link-in-bio profile engine powered by edge key-value storage for instant 301/302 redirects on custom domains (*.orgz.top, *.kopi.pw).',
     },
     architectureNotes: {
       id: 'Sedang dikembangkan dengan penghitung klik tanpa cookie pelacak invasif, generator QR vektor SVG/PNG bawaan, dan ekspor CSV.',
       en: 'In development with privacy-friendly click counters, built-in SVG/PNG QR output, and CSV analytics export.',
     },
-    deploymentTargets: ['Cloudflare Workers + KV', 'Cloudflare D1'],
+    deploymentTargets: ['Edge Serverless', 'Serverless SQL'],
     clientDomainPatterns: ['links-kit.code.vz.gay', '*.orgz.top', '*.kopi.pw'],
     highlights: [
       {
         label: { id: 'Redirect Edge <10ms', en: 'Sub-10ms Edge Redirects' },
         value: {
-          id: 'Lookup slug langsung di Cloudflare KV dengan fallback analitik non-blocking via waitUntil.',
-          en: 'Direct slug lookup in Cloudflare KV with non-blocking hit logging via waitUntil.',
+          id: 'Lookup slug langsung di penyimpanan edge dengan pencatatan analitik non-blocking.',
+          en: 'Direct slug lookup at the edge with non-blocking hit logging.',
         },
       },
       {
@@ -450,9 +450,9 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'Cocok bagi kreator dan tim produk yang menginginkan pemendek tautan bermerek sendiri tanpa biaya langganan bulanan tinggi.',
         en: 'Built for creators and product teams who want branded shortlinks and bio pages without recurring SaaS overhead.',
       },
-      requirements: ['Cloudflare Workers', 'KV Namespace (LINKS_KV)'],
+      requirements: ['Edge Serverless Runtime', 'Key-Value Store (LINKS_STORE)'],
       envTemplate: `SHORTLINK_BASE="https://links-kit.code.vz.gay"\nALLOW_CUSTOM_SLUGS="true"`,
-      quickstartCommands: `npm install\nwrangler kv namespace create LINKS_KV\nnpm run deploy`,
+      quickstartCommands: `npm install\ncp .env.example .env\nnpm run deploy`,
     },
   },
   {
@@ -478,7 +478,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       id: 'Berstatus Segera Hadir (Coming Soon) mengikuti jadwal rilis inti nurdb.vz.gay. Dokumentasi pratinjau mencakup struktur skema Grids, Synapse, dan Lenses.',
       en: 'Marked Coming Soon alongside the core nurdb.vz.gay release roadmap. Preview docs cover Grids, Synapse, and Lenses schema structures.',
     },
-    deploymentTargets: ['Browser IndexedDB / OPFS', 'Cloudflare Workers', 'NurDB (Coming Soon)'],
+    deploymentTargets: ['Browser IndexedDB / OPFS', 'Edge Serverless', 'NurDB (Coming Soon)'],
     clientDomainPatterns: ['nurdb-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
@@ -517,20 +517,20 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
     status: 'coming_soon',
     iconName: 'shield-alert',
     version: '0.3.0',
-    name: { id: 'R2 Encrypted Media Vault', en: 'R2 Encrypted Media Vault' },
+    name: { id: 'S3 & Edge Encrypted Media Vault', en: 'S3 & Edge Encrypted Media Vault' },
     shortType: {
       id: 'Skrip Penyimpanan Berkas Terenkripsi .enc',
-      en: 'Encrypted .enc File & R2 Relay Script',
+      en: 'Encrypted .enc File & S3 Relay Script',
     },
     description: {
-      id: 'Paket kode penyimpanan berkas pribadi dengan enkripsi sisi klien WebCrypto AES-GCM (.enc) sebelum diunggah ke Cloudflare R2 atau penyimpanan objek S3-kompatibel.',
-      en: 'Self-hosted encrypted file vault script applying client-side WebCrypto AES-GCM (.enc) envelopes prior to uploading into Cloudflare R2 or S3-compatible object storage.',
+      id: 'Paket kode penyimpanan berkas pribadi dengan enkripsi sisi klien WebCrypto AES-GCM (.enc) sebelum diunggah ke penyimpanan objek S3-kompatibel.',
+      en: 'Self-hosted encrypted file vault script applying client-side WebCrypto AES-GCM (.enc) envelopes prior to uploading into S3-compatible object storage.',
     },
     architectureNotes: {
       id: 'Berstatus Segera Hadir (Coming Soon). Dirancang selaras dengan standar berkas .enc dari MyVault (myvault.app.vz.gay) untuk portabilitas dekripsi offline.',
       en: 'Coming Soon. Designed for envelope compatibility with MyVault (myvault.app.vz.gay) .enc files for offline decryption portability.',
     },
-    deploymentTargets: ['Cloudflare Workers + R2', 'PHP / S3 Presigned Gateway'],
+    deploymentTargets: ['Edge Serverless + S3', 'PHP / S3 Presigned Gateway'],
     clientDomainPatterns: ['vault-kit.code.vz.gay', '*.code.vz.gay'],
     highlights: [
       {
@@ -543,8 +543,8 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
       {
         label: { id: 'Presigned Streaming', en: 'Presigned Streaming' },
         value: {
-          id: 'Tautan unduh berbatas waktu (TTL) melalui Cloudflare Workers atau gateway PHP.',
-          en: 'Time-limited presigned download URLs served via Cloudflare Workers or PHP.',
+          id: 'Tautan unduh berbatas waktu (TTL) melalui endpoint edge atau gateway PHP.',
+          en: 'Time-limited presigned download URLs served via edge endpoints or PHP.',
         },
       },
     ],
@@ -554,7 +554,7 @@ export const CODEPLACE_CATALOG: CodeplaceItem[] = [
         id: 'Skrip utilitas keamanan untuk tim kecil yang perlu berbagi dokumen sensitif tanpa menyimpan berkas mentah di server.',
         en: 'Security utility script for small teams sharing sensitive documents without storing plaintext files on the server.',
       },
-      requirements: ['Object Storage (S3 / R2)', 'WebCrypto API Browser Support'],
+      requirements: ['S3-Compatible Object Storage', 'WebCrypto API Browser Support'],
       envTemplate: `VAULT_BUCKET_NAME="your-encrypted-vault"\nMAX_UPLOAD_MB="50"\nDEFAULT_TTL_SECONDS="3600"`,
       quickstartCommands: `# Coming Soon — konfigurasi bucket penyimpanan & dev lokal\nnpm install\nnpm run dev -- --port 3000 --strictPort`,
     },

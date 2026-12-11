@@ -1,4 +1,9 @@
-import { handleSubmissionsGet, handleSubmissionsPost } from '../functions/lib/submissions';
+import { handleInternalUserSummary } from '../functions/lib/internalSummary';
+import {
+  handleMySubmissionsGet,
+  handleSubmissionsGet,
+  handleSubmissionsPost,
+} from '../functions/lib/submissions';
 import {
   SEO_CATALOG_ITEMS,
   buildItemJsonLd,
@@ -59,11 +64,13 @@ export interface WorkerEnv {
   DB?: D1Database;
   CODEPLACE_KV?: KVNamespace;
   CODEPLACE_ASSETS?: R2Bucket;
+  VZACCOUNTS?: AssetsFetcher;
   CODEPLACE_DOMAIN?: string;
   MAIN_PORTAL_DOMAIN?: string;
   APP_DOMAIN?: string;
   PLAY_DOMAIN?: string;
-  AUTH0_DOMAIN?: string;
+  VZ_ACCOUNTS_ISSUER?: string;
+  VZ_CLIENT_ID?: string;
   ACCOUNT_DASHBOARD_URL?: string;
   SPONSOR_DOMAIN?: string;
   DISCORD_WEBHOOK_URL?: string;
@@ -73,6 +80,7 @@ export interface WorkerEnv {
   BREVO_FROM_EMAIL?: string;
   SUBMISSION_NOTIFY_EMAIL?: string;
   ADMIN_SUBMISSIONS_TOKEN?: string;
+  INTERNAL_RPC_SECRET?: string;
 }
 
 function getCanonicalOrigin(env: WorkerEnv): string {
@@ -228,7 +236,7 @@ async function handleApiAssets(pathname: string, env: WorkerEnv): Promise<Respon
 }
 
 function handleDynamicRobots(origin: string): Response {
-  const body = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+  const body = `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /internal/\n\nSitemap: ${origin}/sitemap.xml\n`;
   return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
@@ -348,11 +356,21 @@ export default {
     const pathname = url.pathname;
     const origin = getCanonicalOrigin(env);
 
+    if (pathname === '/internal/v1/user-summary') {
+      return handleInternalUserSummary(request, env);
+    }
+
     if (pathname === '/api/hub') {
       return handleApiHub(env);
     }
     if (pathname === '/api/services') {
       return handleApiServices(env);
+    }
+    if (pathname === '/api/my-submissions') {
+      if (request.method === 'GET') {
+        return handleMySubmissionsGet(request, env);
+      }
+      return new Response('Method Not Allowed', { status: 405 });
     }
     if (pathname === '/api/submissions') {
       if (request.method === 'POST') {

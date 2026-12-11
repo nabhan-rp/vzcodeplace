@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -11,14 +10,24 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import { isSafeHttpsUrl } from '../config/auth0';
+import { useVzAuth } from '../auth/VzAuthProvider';
+import { isSafeHttpsUrl } from '../config/vzAuth';
 import { CODEPLACE_DOMAIN } from '../data/codeplaceCatalog';
 import { UI_COPY, type Language } from '../data/i18n';
+
+interface UserSubmissionItem {
+  id: string;
+  submission_type: string;
+  project_title: string;
+  status?: string;
+  primary_stack: string;
+  created_at?: string;
+}
 
 interface SsoModalProps {
   isOpen: boolean;
   lang: Language;
-  auth0Domain: string;
+  authDomain: string;
   accountPortalUrl: string;
   onClose: () => void;
 }
@@ -36,12 +45,15 @@ function getInitials(nameOrEmail?: string): string {
 export function SsoModal({
   isOpen,
   lang,
-  auth0Domain,
+  authDomain,
   accountPortalUrl,
   onClose,
 }: SsoModalProps) {
   const t = UI_COPY[lang].ssoModal;
-  const { isLoading, isAuthenticated, error, user, loginWithRedirect, logout } = useAuth0();
+  const { isLoading, isAuthenticated, error, user, loginWithRedirect, logout, getAccessToken } =
+    useVzAuth();
+  const [mySubmissions, setMySubmissions] = useState<UserSubmissionItem[]>([]);
+  const [loadingSubmissions, setLoadingSubmissions] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,35 +74,66 @@ export function SsoModal({
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen || !isAuthenticated) {
+      setMySubmissions([]);
+      return;
+    }
+
+    let cancelled = false;
+    const loadMySubmissions = async () => {
+      setLoadingSubmissions(true);
+      try {
+        const token = await getAccessToken();
+        if (!token || cancelled) return;
+        const res = await fetch('/api/my-submissions', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok || cancelled) return;
+        const data = (await res.json()) as { submissions?: UserSubmissionItem[] };
+        if (!cancelled && Array.isArray(data.submissions)) {
+          setMySubmissions(data.submissions);
+        }
+      } catch {
+        // Ignore when static preview without API backend
+      } finally {
+        if (!cancelled) setLoadingSubmissions(false);
+      }
+    };
+
+    void loadMySubmissions();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, isAuthenticated, getAccessToken]);
+
   if (!isOpen) return null;
 
   const handleLogin = () => {
     void loginWithRedirect({
-      appState: { returnTo: '/' },
+      returnTo: window.location.pathname.startsWith('/code/') ? window.location.pathname : '/',
     });
   };
 
   const handleSignup = () => {
     void loginWithRedirect({
-      appState: { returnTo: '/' },
-      authorizationParams: { screen_hint: 'signup' },
+      returnTo: window.location.pathname.startsWith('/code/') ? window.location.pathname : '/',
+      screenHint: 'signup',
     });
   };
 
   const handleLogout = () => {
-    void logout({
-      logoutParams: {
-        returnTo: window.location.origin,
-      },
-    });
+    logout();
   };
 
   const safeAvatarUrl = isSafeHttpsUrl(user?.picture) ? user.picture : null;
   const displayName =
     user?.name ||
     user?.nickname ||
+    user?.primaryEmail ||
+    user?.vzMail ||
     user?.email ||
-    (lang === 'id' ? 'Akun Pengguna' : 'Account');
+    (lang === 'id' ? 'Akun VZ' : 'VZ Account');
 
   return (
     <div
@@ -176,32 +219,65 @@ export function SsoModal({
                     <div className="font-display text-base font-bold text-slate-900 dark:text-white truncate">
                       {displayName}
                     </div>
-                    {user.email && (
+                    {user.primaryEmail && (
                       <div className="font-mono text-xs text-slate-600 dark:text-slate-300 truncate">
-                        {user.email}
+                        {user.primaryEmail}
+                      </div>
+                    )}
+                    {user.vzMail && user.vzMail !== user.primaryEmail && (
+                      <div className="font-mono text-xs text-blue-600 dark:text-blue-400 truncate">
+                        {user.vzMail}
                       </div>
                     )}
                     <div className="mt-1 inline-flex items-center gap-1.5 text-xs">
                       <CheckCircle2
                         className={`w-3.5 h-3.5 ${
-                          user.email_verified
+                          user.emailVerified
                             ? 'text-emerald-600 dark:text-emerald-400'
                             : 'text-amber-600 dark:text-amber-400'
                         }`}
                       />
                       <span
                         className={
-                          user.email_verified
+                          user.emailVerified
                             ? 'text-emerald-700 dark:text-emerald-400 font-medium'
                             : 'text-amber-700 dark:text-amber-400 font-medium'
                         }
                       >
-                        {user.email_verified ? t.emailVerifiedLabel : t.emailUnverifiedLabel}
+                        {user.emailVerified ? t.emailVerifiedLabel : t.emailUnverifiedLabel}
                       </span>
                     </div>
                   </div>
                 </div>
               </div>
+
+              {(loadingSubmissions || mySubmissions.length > 0) && (
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] space-y-2.5">
+                  <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {t.mySubmissionsTitle}
+                  </div>
+                  {loadingSubmissions ? (
+                    <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>{t.loadingText}</span>
+                    </div>
+                  ) : (
+                    <ul className="space-y-1.5">
+                      {mySubmissions.slice(0, 5).map((sub) => (
+                        <li
+                          key={sub.id}
+                          className="flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-slate-200"
+                        >
+                          <span className="truncate font-medium">{sub.project_title}</span>
+                          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                            {sub.status || 'submitted'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
 
               <div className="space-y-2">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] flex items-center justify-between gap-2">
@@ -217,7 +293,7 @@ export function SsoModal({
                     {t.ssoDomainLabel}
                   </span>
                   <span className="font-mono text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
-                    {auth0Domain}
+                    {authDomain}
                   </span>
                 </div>
               </div>
@@ -246,7 +322,7 @@ export function SsoModal({
                     {t.ssoDomainLabel}
                   </span>
                   <span className="font-mono text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
-                    {auth0Domain}
+                    {authDomain}
                   </span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0E1117] border border-slate-200 dark:border-[#232732] flex items-center justify-between gap-2">
